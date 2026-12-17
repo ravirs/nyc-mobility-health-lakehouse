@@ -27,6 +27,10 @@ class Zone:
     borough: str
 
 
+# Mean pickup delay (minutes) by NEMT vendor.
+VENDOR_DELAY_MIN = {"MedRide": 2.0, "CareCab": 6.0, "BoroughTransit": 12.0}
+
+
 def _default_travel_minutes(rng: random.Random) -> Callable[[Zone, Zone, int], float]:
     def travel(pu: Zone, do: Zone, hour: int) -> float:
         base = 12 if pu.location_id == do.location_id else (22 if pu.borough == do.borough else 40)
@@ -95,7 +99,11 @@ def generate(
             fac_zone = Zone(org["LOCATION_ID"], org["BOROUGH"])
             planned = travel(home, fac_zone, appt.hour)
             sched_pickup = appt - timedelta(minutes=round(planned + 15))
-            pickup_delay = max(0.0, rng.gauss(6, 10))
+            # Operational signal for the late-arrival model: vendors differ in reliability and
+            # rush-hour pickups slip further. Everything else is noise.
+            vendor = rng.choice(list(VENDOR_DELAY_MIN))
+            rush = appt.hour in (7, 8, 9, 16, 17)
+            pickup_delay = max(0.0, rng.gauss(VENDOR_DELAY_MIN[vendor] + (6 if rush else 0), 8))
             actual_minutes = travel(home, fac_zone, appt.hour)
             actual_pickup = sched_pickup + timedelta(minutes=pickup_delay)
             dropoff = actual_pickup + timedelta(minutes=actual_minutes)
@@ -121,7 +129,7 @@ def generate(
                 "SCHEDULED_PICKUP_TS": sched_pickup.isoformat(),
                 "ACTUAL_PICKUP_TS": actual_pickup.isoformat(),
                 "DROPOFF_TS": dropoff.isoformat(),
-                "VENDOR": rng.choice(["MedRide", "CareCab", "BoroughTransit"]),
+                "VENDOR": vendor,
             })
     return {"patients": patients, "organizations": organizations, "encounters": encounters, "nemt_rides": rides}
 

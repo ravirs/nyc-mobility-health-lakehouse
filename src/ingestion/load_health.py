@@ -18,6 +18,7 @@ dbutils.widgets.text("env", "dev")
 dbutils.widgets.text("patients", "2000")
 dbutils.widgets.text("seed", "42")
 dbutils.widgets.dropdown("force", "false", ["true", "false"])
+dbutils.widgets.dropdown("reset", "false", ["true", "false"])  # wipe landing first (pair with a pipeline full refresh)
 env = dbutils.widgets.get("env")
 
 # COMMAND ----------
@@ -53,6 +54,10 @@ def travel(pu: Zone, do: Zone, hour: int) -> float:
 # COMMAND ----------
 
 landing = f"/Volumes/health_{env}/landing/raw"
+if dbutils.widgets.get("reset") == "true":
+    for sub in ("patients", "organizations", "encounters", "nemt_rides"):
+        dbutils.fs.rm(f"{landing}/{sub}", recurse=True)
+    print("reset: cleared health landing zone")
 if os.path.isdir(f"{landing}/patients") and os.listdir(f"{landing}/patients") and dbutils.widgets.get("force") != "true":
     dbutils.notebook.exit("health landing already populated; set force=true (with a new seed) to add a batch")
 

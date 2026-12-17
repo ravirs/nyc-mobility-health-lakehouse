@@ -24,6 +24,38 @@ resources:
       tags:
         data_domain: health
 
+    regenerate_health:
+      name: regenerate_health_${var.env}
+      description: Rebuilds the synthetic health domain from scratch (new landing batch, full refresh) and retrains the model.
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: load_health
+          notebook_task:
+            notebook_path: ../src/ingestion/load_health.py
+            base_parameters:
+              env: ${var.env}
+              patients: "2000"
+              reset: "true"
+              force: "true"
+        - task_key: health_pipeline
+          depends_on: [{task_key: load_health}]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.health_pipeline.id}
+            full_refresh: true
+        - task_key: exchange_pipeline
+          depends_on: [{task_key: health_pipeline}]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.exchange_pipeline.id}
+            full_refresh: true
+        - task_key: train_late_model
+          depends_on: [{task_key: exchange_pipeline}]
+          notebook_task:
+            notebook_path: ../src/ml/train_late_model.py
+            base_parameters:
+              env: ${var.env}
+      tags:
+        data_domain: health
+
     daily_refresh:
       name: daily_refresh_${var.env}
       # Free Edition allows one active pipeline per type, so domain pipelines run in sequence.

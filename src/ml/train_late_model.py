@@ -107,7 +107,8 @@ client.set_registered_model_alias(model_name, "champion", version)
 client.update_registered_model(model_name, description=(
     "Predicts whether an NEMT ride will arrive after the appointment, from booking-time features and "
     "real NYC taxi travel-time distributions. Trained on synthetic health data."))
-spark.sql(f"ALTER MODEL {model_name} SET TAGS ('data_domain' = 'health', 'sensitivity' = 'restricted')")
+client.set_registered_model_tag(model_name, "data_domain", "health")
+client.set_registered_model_tag(model_name, "sensitivity", "restricted")
 print(f"{model_name} v{version} -> alias champion")
 
 # COMMAND ----------
