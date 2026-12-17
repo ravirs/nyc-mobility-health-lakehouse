@@ -6,6 +6,14 @@ Every running piece of this project, one click away, mapped to the feature it pr
     **Screenshots, code and docs** on this page are public.
     **Live links** (🔴) open the Databricks Free Edition workspace and need a workspace sign-in, so use them when you present from your own browser. Visitors without access can follow the screenshots.
 
+## 3-minute video tour
+
+<video controls preload="metadata" poster="../assets/demo/demo-poster.jpg" style="width:100%;border-radius:6px">
+  <source src="../assets/demo/demo.mp4" type="video/mp4">
+</video>
+
+A captioned walkthrough of the 8 steps below. [Download the MP4](assets/demo/demo.mp4).
+
 ## Quick launch
 
 | | Asset | What it proves | Code |
@@ -58,7 +66,7 @@ Live proof: run [`governance/abac/demo.sql`][c-abac-demo] to create a brand-new 
 
 ### 4. Data products and lineage (1 min)
 
-![Lineage graph](assets/demo/lineage.jpg)
+![Lineage graph](assets/demo/lineage.png)
 
 [Open the lineage graph][lineage]. `zone_access_metrics` traces back through `mobility_prod.gold.dim_zone` to the silver CDC feed. Tags travel with it (`data_domain: mobility`, `quality_tier: certified`). The YAML [data contracts][c-contracts] are validated in CI.
 
@@ -74,7 +82,7 @@ Live proof: run [`governance/abac/demo.sql`][c-abac-demo] to create a brand-new 
 
 ### 6. Lakebase and the Access Ops app (1 min)
 
-![Access Ops app](assets/demo/access-ops-app.jpg)
+![Access Ops app](assets/demo/access-ops-app.png)
 
 [Open the app][app]. A care coordinator sees today's NEMT rides for **their** borough only, and can write notes back to Postgres.
 

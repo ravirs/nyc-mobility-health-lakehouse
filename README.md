@@ -8,11 +8,11 @@ An end-to-end **Databricks lakehouse reference architecture** that answers one q
 It combines public **NYC TLC taxi trips** (mobility domain) with **synthetic patients and non-emergency medical transport rides** (health domain, governed as PHI). Each domain owns its own Unity Catalog catalog, and they meet only through **k-anonymous data products**.
 
 **📖 Full design docs: https://ravirs.github.io/nyc-mobility-health-lakehouse/**
-**🎬 Live demo hub (every app, link and screenshot): https://ravirs.github.io/nyc-mobility-health-lakehouse/demo/**
+**🎬 Live demo hub (every app, link and screenshot): https://ravirs.github.io/nyc-mobility-health-lakehouse/demo/** · [3-minute video tour](docs/assets/demo/demo.mp4)
 
 | Dashboard | Genie | Access Ops app (Lakebase) |
 |---|---|---|
-| ![Dashboard](docs/assets/demo/dashboard.jpg) | ![Genie](docs/assets/demo/genie.jpg) | ![App](docs/assets/demo/access-ops-app.jpg) |
+| ![Dashboard](docs/assets/demo/dashboard.jpg) | ![Genie](docs/assets/demo/genie.jpg) | ![App](docs/assets/demo/access-ops-app.png) |
 | **Lakeflow pipeline** | **ABAC policies** | **Model in Unity Catalog** |
 | ![Pipeline](docs/assets/demo/pipeline-mobility.jpg) | ![ABAC](docs/assets/demo/abac-policies.jpg) | ![Model](docs/assets/demo/model.jpg) |
 

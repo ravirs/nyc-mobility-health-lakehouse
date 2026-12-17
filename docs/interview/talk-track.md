@@ -60,6 +60,6 @@ Serverless with small windows, `data_domain` tags on every job and pipeline, the
 
 ## Public portfolio checklist
 - [x] Docs site live on GitHub Pages, with a [Live demo hub](../demo.md)
-- [ ] 3-minute screen recording of the demo linked from the README (script above)
+- [x] 3-minute captioned video tour, linked from the README and the [demo hub](../demo.md) (add a voiceover with the script above if you like)
 - [ ] LinkedIn post: problem, architecture diagram, one governance insight, link
 - [ ] Pin the repo on your GitHub profile
