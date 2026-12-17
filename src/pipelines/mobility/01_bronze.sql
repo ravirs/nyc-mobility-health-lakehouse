@@ -3,7 +3,8 @@
 
 CREATE OR REFRESH STREAMING TABLE bronze.yellow_trips_raw
 COMMENT 'Raw NYC TLC yellow taxi trips, one row per source record. Source: TLC trip record parquet.'
-TBLPROPERTIES ('quality' = 'bronze', 'delta.enableChangeDataFeed' = 'false')
+-- TLC parquet uses TIMESTAMP_NTZ columns, which need the Delta timestampNtz table feature.
+TBLPROPERTIES ('quality' = 'bronze', 'delta.feature.timestampNtz' = 'supported')
 AS SELECT
   *,
   _metadata.file_path AS _source_file,
