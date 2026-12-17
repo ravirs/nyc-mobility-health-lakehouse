@@ -22,4 +22,4 @@ SET TAG ON COLUMN health_${env}.bronze.patients_raw.ADDRESS phi = direct_identif
 
 SET TAG ON TABLE exchange_${env}.products.zone_access_metrics quality_tier = certified;
 SET TAG ON TABLE exchange_${env}.products.nemt_on_time_by_zone quality_tier = certified;
-SET TAG ON TABLE mobility_${env}.silver.trips retention_days = 1095;
+SET TAG ON TABLE mobility_${env}.silver.trips retention_days = `1095`;

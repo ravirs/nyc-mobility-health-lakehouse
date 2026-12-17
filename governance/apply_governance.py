@@ -58,8 +58,9 @@ for f in files:
             spark.sql(stmt)
             print(f"ok   {f}: {stmt.splitlines()[0][:100]}")
         except Exception as e:  # noqa: BLE001
-            failures.append((f, stmt.splitlines()[0][:100], str(e).splitlines()[0]))
-            print(f"FAIL {f}: {stmt.splitlines()[0][:100]}\n     {str(e).splitlines()[0]}")
+            msg = " ".join(str(e).split())[:400]
+            failures.append((f, stmt.splitlines()[0][:100], msg))
+            print(f"FAIL {f}: {stmt.splitlines()[0][:100]}\n     {msg}")
 
 # COMMAND ----------
 
