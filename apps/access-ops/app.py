@@ -27,7 +27,9 @@ def user_groups(email: str) -> set[str]:
     token = st.context.headers.get("X-Forwarded-Access-Token")
     if token:
         me = WorkspaceClient(host=w.config.host, token=token, auth_type="pat").current_user.me()
+        st.session_state["scope_source"] = "user token"
         return {g.display for g in (me.groups or [])}
+    st.session_state["scope_source"] = "app service principal (SCIM)"
     uid = next(iter(w.users.list(filter=f'userName eq "{email}"', attributes="id"))).id
     return {
         g.display_name
@@ -40,6 +42,7 @@ def user_boroughs(email: str) -> tuple[list[str], str | None]:
     """Boroughs the signed-in coordinator may see. Fails closed: (boroughs, error)."""
     try:
         groups = user_groups(email)
+        st.session_state["groups_seen"] = sorted(groups)
     except Exception as e:  # noqa: BLE001
         return [], f"group lookup failed: {e}"
     if "phi_readers" in groups:
@@ -63,6 +66,8 @@ st.title("NYC Care Access: ride operations")
 st.caption(f"Signed in as {email}. Scope: {', '.join(allowed) or 'none'}. All data is synthetic.")
 if lookup_error:
     st.error(lookup_error)
+with st.expander("How was my scope decided?"):
+    st.write({"source": st.session_state.get("scope_source"), "groups": st.session_state.get("groups_seen")})
 if not allowed:
     st.warning("You are not in any care_region_* group.")
     st.stop()
