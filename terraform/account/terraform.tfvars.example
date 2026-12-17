@@ -1,0 +1,6 @@
+databricks_account_id = "00000000-0000-0000-0000-000000000000"
+region                = "us-east-2"
+prefix                = "nyc-access"
+# Regional PrivateLink service names from the Databricks docs ("PrivateLink VPC endpoint services").
+workspace_vpce_service = "com.amazonaws.vpce.us-east-2.vpce-svc-XXXXXXXXXXXXXXXXX"
+relay_vpce_service     = "com.amazonaws.vpce.us-east-2.vpce-svc-YYYYYYYYYYYYYYYYY"

@@ -24,9 +24,12 @@ jobs:
 
   terraform:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module: [workspace, account]
     defaults:
       run:
-        working-directory: terraform/workspace
+        working-directory: terraform/${{ matrix.module }}
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3

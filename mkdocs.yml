@@ -50,6 +50,7 @@ nav:
       - adr/0004-terraform-vs-asset-bundles.md
       - adr/0005-environments-on-one-workspace.md
       - adr/0006-lakebase-for-serving.md
+      - adr/0007-enterprise-network-and-keys.md
   - Build plan: plan/phases.md
   - Setup:
       - Databricks Free Edition: setup/free-edition.md

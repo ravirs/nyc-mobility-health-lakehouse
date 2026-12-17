@@ -14,6 +14,8 @@ Use catalog-level isolation (`*_dev`, `*_prod`) inside one workspace, with bundl
 - Separate managed storage locations per catalog.
 - Account-level Terraform for metastore assignment, groups and service principals.
 
+The upgrade path is designed in [ADR-0007](0007-enterprise-network-and-keys.md) and coded in `terraform/account`.
+
 ## Consequences
 - (+) Fully demonstrable for free.
 - (-) Compute and the workspace admin boundary are shared across environments. That is acceptable for a demo, and we name it explicitly as a deviation.

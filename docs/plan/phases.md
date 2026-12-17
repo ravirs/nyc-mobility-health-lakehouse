@@ -81,7 +81,7 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 **Demo:** a merged PR flowing to prod, plus the audit view showing who read PHI today.
 
 ## Phase 7: Enterprise stretch (trial)
-- [ ] Separate dev and prod workspaces, workspace-catalog bindings
-- [ ] Account-level Terraform: metastore assignment, SCIM groups, service principals
+- [x] Separate dev and prod workspaces, workspace-catalog bindings: Terraform written and validated ([`terraform/account`](https://github.com/ravirs/nyc-mobility-health-lakehouse/tree/main/terraform/account), `bind_to_workspace_id`); apply needs a trial
+- [x] Account-level Terraform: metastore assignment, groups, per-environment deploy service principals (validated in CI)
 - [ ] Clean room with a "payer" partner for overlap analysis without sharing rows
-- [ ] Private networking and customer-managed keys, documented as design only
+- [x] Private networking and customer-managed keys: [ADR-0007](../adr/0007-enterprise-network-and-keys.md) with a diagram, plus Terraform

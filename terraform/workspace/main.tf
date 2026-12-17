@@ -45,6 +45,8 @@ resource "databricks_catalog" "domain" {
     sensitivity = each.value.sensitivity
   }
   force_destroy = var.env == "dev"
+  # Multi-workspace setup: a catalog bound to one workspace is invisible from the others.
+  isolation_mode = var.bind_to_workspace_id == null ? "OPEN" : "ISOLATED"
 }
 
 resource "databricks_schema" "layer" {
@@ -60,4 +62,15 @@ resource "databricks_volume" "landing" {
   name         = "raw"
   volume_type  = "MANAGED"
   comment      = "Immutable raw files for the ${each.key} domain."
+}
+
+# Workspace-catalog binding (paid tier, terraform/account creates the workspaces).
+# Example: *_prod catalogs bound only to the prod workspace, so dev users and dev jobs
+# cannot read production data even with a grant.
+resource "databricks_workspace_binding" "domain" {
+  for_each       = var.bind_to_workspace_id == null ? {} : databricks_catalog.domain
+  securable_name = each.value.name
+  securable_type = "catalog"
+  workspace_id   = var.bind_to_workspace_id
+  binding_type   = "BINDING_TYPE_READ_WRITE"
 }

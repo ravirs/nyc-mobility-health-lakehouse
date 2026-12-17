@@ -18,3 +18,9 @@ variable "manage_grants" {
   default     = true
   description = "Set false until the groups exist in the workspace."
 }
+
+variable "bind_to_workspace_id" {
+  type        = number
+  default     = null
+  description = "Workspace ID to bind this environment's catalogs to (ISOLATED mode). Leave null on Free Edition (one workspace)."
+}
