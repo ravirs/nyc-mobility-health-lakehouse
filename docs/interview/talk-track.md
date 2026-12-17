@@ -4,6 +4,8 @@
 > "I built a governed lakehouse that answers one question for a city health department: *can people get to their medical care?* It joins 9 million public taxi trips with synthetic patient and medical-transport data. The interesting part isn't the ETL, it's the boundary: PHI never leaves the health catalog. Analysts only see k-anonymous, zone-level data products, and that rule is enforced by the pipeline itself, so a bad aggregate fails the build instead of leaking. Everything (catalogs, grants, masks, pipelines, the app) is deployed from Git through CI."
 
 ## 10-minute demo script
+Use the [Live demo hub](../demo.md) as your launcher: it has one link per step below, plus screenshots and talking points.
+
 | Minute | Show | Point to make |
 |---|---|---|
 | 0–1 | Architecture diagram (docs site) | Domains, catalogs, the exchange boundary |

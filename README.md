@@ -8,6 +8,13 @@ An end-to-end **Databricks lakehouse reference architecture** that answers one q
 It combines public **NYC TLC taxi trips** (mobility domain) with **synthetic patients and non-emergency medical transport rides** (health domain, governed as PHI). Each domain owns its own Unity Catalog catalog, and they meet only through **k-anonymous data products**.
 
 **📖 Full design docs: https://ravirs.github.io/nyc-mobility-health-lakehouse/**
+**🎬 Live demo hub (every app, link and screenshot): https://ravirs.github.io/nyc-mobility-health-lakehouse/demo/**
+
+| Dashboard | Genie | Access Ops app (Lakebase) |
+|---|---|---|
+| ![Dashboard](docs/assets/demo/dashboard.jpg) | ![Genie](docs/assets/demo/genie.jpg) | ![App](docs/assets/demo/access-ops-app.jpg) |
+| **Lakeflow pipeline** | **ABAC policies** | **Model in Unity Catalog** |
+| ![Pipeline](docs/assets/demo/pipeline-mobility.jpg) | ![ABAC](docs/assets/demo/abac-policies.jpg) | ![Model](docs/assets/demo/model.jpg) |
 
 ## Highlights
 
@@ -55,7 +62,7 @@ See the [setup guide](docs/setup/free-edition.md) for groups, secrets and Free E
 | 2 | Health domain + PHI governance | ✅ Running: masks, row filter, tags |
 | 3 | Data products, ABAC, Delta Sharing | ✅ Products live (k ≥ 11 enforced), ABAC on governed tag `phi`, internal share |
 | 4 | Lakebase + Access Ops app | ✅ Lakebase project, 2 synced tables, app deployed |
-| 5 | Dashboard, Genie, ML model | 🟡 Dashboard + Genie live; ML model next |
+| 5 | Dashboard, Genie, ML model | ✅ Dashboard, Genie, late-pickup model (AUC 0.66) in UC |
 | 6 | Prod CI/CD, audit, cost | 🟡 Prod target live (`*_prod`, same row counts as dev); CI deploy to prod needs GitHub secrets |
 | 7 | Enterprise stretch (paid trial) | ⬜ Planned |
 

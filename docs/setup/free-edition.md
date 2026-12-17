@@ -106,3 +106,5 @@ From then on prod is deployed by CI (`deploy.yml`, manual `workflow_dispatch` wi
 ```bash
 databricks bundle run regenerate_health -t dev   # new synthetic batch, full refresh of health + exchange, retrain model
 ```
+
+First run after adding vendor and rush-hour delay drivers (dev, model version 3): 32,296 rides, late rate 34.6%, test ROC AUC 0.66, average precision 0.49. The run needs the pipeline's run-as identity in `health_engineers`, or the ABAC mask breaks the SSN expectation on bronze.

@@ -29,6 +29,9 @@ flowchart LR
 
 ## Start here
 
+!!! tip "Presenting? Open the [Live demo hub](demo.md)"
+    Every app, dashboard, pipeline and governance control, with screenshots and the code behind it.
+
 1. Read the [architecture](design/architecture.md) and the [governance model](design/governance.md).
 2. Follow the [Free Edition setup guide](setup/free-edition.md).
 3. Work through the [phased build plan](plan/phases.md).
