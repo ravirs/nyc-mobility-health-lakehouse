@@ -1,6 +1,6 @@
 # ADR-0002: Catalog per domain per environment
 
-**Status:** Accepted · **Date:** 2026-12-16
+**Status:** Accepted
 
 ## Context
 Unity Catalog offers a three-level namespace (catalog.schema.table). We must decide which level separates **domains** (mobility, health, exchange, ops) and **environments** (dev, prod).

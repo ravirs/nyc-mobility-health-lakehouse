@@ -1,6 +1,6 @@
 # ADR-0003: Privacy via data products, not shared PHI
 
-**Status:** Accepted · **Date:** 2026-12-16
+**Status:** Accepted
 
 ## Context
 Analysts want to join health outcomes with mobility data. Giving them row-level PHI access, even masked, widens the audit scope and re-identification risk.

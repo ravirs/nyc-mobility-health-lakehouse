@@ -35,7 +35,6 @@ flowchart LR
 1. Read the [architecture](design/architecture.md) and the [governance model](design/governance.md).
 2. Follow the [Free Edition setup guide](setup/free-edition.md).
 3. Work through the [phased build plan](plan/phases.md).
-4. Use the [interview kit](interview/talk-track.md) to present it.
 
 !!! note "All health data is synthetic"
     No real patient data is used anywhere in this project. Synthetic SSNs use the 999 prefix, which is never issued.

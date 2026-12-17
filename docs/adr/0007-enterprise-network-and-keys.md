@@ -1,6 +1,6 @@
 # ADR-0007: Enterprise target, with private networking, customer-managed keys and a workspace per environment
 
-**Status:** Proposed (design + validated Terraform; needs a paid account to apply) · **Date:** 2026-12-17
+**Status:** Proposed (design + validated Terraform; needs a paid account to apply)
 
 ## Context
 The demo runs on Free Edition: one serverless workspace, Databricks-managed network and keys, and environments separated by catalog (ADR-0005). A real HIPAA workload has four further needs:

@@ -38,7 +38,7 @@ governance/               Catalogs, grants, masks, row filters, tags, ABAC (as c
 terraform/workspace/      Catalogs, schemas, volumes, grants
 lakebase/  apps/          Serving layer and the Access Ops Streamlit app
 ops/                      Audit, lineage and cost views on system tables
-docs/                     Design doc, ADRs, build plan, setup, interview kit (GitHub Pages)
+docs/                     Design doc, ADRs, build plan, setup (GitHub Pages)
 tests/                    Generator, privacy and data-contract tests
 ```
 

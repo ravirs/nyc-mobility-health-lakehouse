@@ -5,7 +5,6 @@
 | **Status** | Draft v1 |
 | **Author** | Ravi |
 | **Platform** | Databricks (Free Edition first, with trial-only stretch goals) |
-| **Last updated** | 2026-12-16 |
 
 ## 1. Problem statement
 
@@ -220,7 +219,7 @@ See [ADR-0004](../adr/0004-terraform-vs-asset-bundles.md).
 | Risk | Mitigation |
 |---|---|
 | Free Edition blocks outbound downloads from the TLC CDN | Fallback to `samples.nyctaxi.trips`, or upload parquet to the volume by hand (documented) |
-| Free Edition compute quota exhausted mid-demo | Small default date window; pre-run pipelines before interviews; demo from materialized results |
+| Free Edition compute quota exhausted mid-demo | Small default date window; pre-run pipelines before demos; demo from materialized results |
 | ABAC syntax or availability changes | Classic row filters and column masks are implemented too; ABAC is an additive layer |
 | System tables not enabled on Free Edition | Verified working on Free Edition (Dec 2026); audit views are still created defensively |
 

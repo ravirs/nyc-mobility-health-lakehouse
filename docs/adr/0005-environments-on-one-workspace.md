@@ -1,6 +1,6 @@
 # ADR-0005: Environments on one workspace (Free Edition)
 
-**Status:** Accepted (with an upgrade path) · **Date:** 2026-12-16
+**Status:** Accepted (with an upgrade path)
 
 ## Context
 Free Edition allows one workspace and one metastore. Best practice is a separate workspace per environment.

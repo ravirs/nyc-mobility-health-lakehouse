@@ -34,7 +34,7 @@ databricks bundle run access_ops -t dev
 ```
 Run the grants in step 2 after the first deploy (the role exists only once the app does).
 
-## Governance gap (say this in the interview)
+## Governance gap
 Unity Catalog row filters and masks do **not** follow data into Postgres. So:
 - only gold data is synced: `fct_nemt_rides` carries a pseudonymous `patient_id` but no name, SSN or address,
 - the app's role can only SELECT the synced tables and INSERT notes,

@@ -1,6 +1,6 @@
 # ADR-0004: Terraform for platform, Asset Bundles for workloads
 
-**Status:** Accepted · **Date:** 2026-12-16
+**Status:** Accepted
 
 ## Context
 Both Terraform and Databricks Asset Bundles (DABs) can create pipelines, jobs, catalogs and grants. Using both for the same object causes drift and ownership fights.

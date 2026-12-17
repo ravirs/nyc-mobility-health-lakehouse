@@ -1,6 +1,6 @@
 # ADR-0001: Medallion architecture with Lakeflow Declarative Pipelines
 
-**Status:** Accepted · **Date:** 2026-12-16
+**Status:** Accepted
 
 ## Context
 We need repeatable, incremental ETL with data quality enforcement, lineage and low operational overhead, on serverless compute only (Free Edition).

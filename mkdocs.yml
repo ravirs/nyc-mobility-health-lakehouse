@@ -55,4 +55,6 @@ nav:
   - Setup:
       - Databricks Free Edition: setup/free-edition.md
       - Operations runbook: setup/runbook.md
-  - Interview kit: interview/talk-track.md
+
+exclude_docs: |
+  interview/
