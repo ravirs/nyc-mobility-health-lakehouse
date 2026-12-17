@@ -67,3 +67,23 @@ In the GitHub repo: Settings > Secrets and variables > Actions, add `DATABRICKS_
 
 ## Paid trial (Phase 7 only)
 A 14-day trial on AWS, Azure or GCP unlocks the account console, multiple workspaces, workspace-catalog bindings, SCIM, service principals at account level and clean rooms. Start it only when Phases 0–6 are done, so the trial clock is spent on the enterprise features.
+
+## Phases 3 to 5 (all from the Web Terminal, repo root)
+```bash
+# ABAC: first create the governed tag `phi` (Catalog > Governed tags) with values
+# direct_identifier, quasi_identifier, clinical. Then:
+python scripts/run_sql.py -f governance/abac/policies.sql --env dev
+python scripts/run_sql.py -f governance/abac/demo.sql --env dev     # new table, masked automatically
+
+python scripts/run_sql.py -f governance/sql/20_sharing.sql --env dev # share (recipient needs external sharing)
+
+bash lakebase/setup.sh dev                                           # Lakebase project + synced tables
+databricks bundle deploy -t dev && databricks bundle run access_ops -t dev   # app + dashboard
+# then the grants in lakebase/README.md
+
+python genie/create_space.py --env dev                               # Genie space
+```
+After `git push`, update the Git folder with `databricks repos update <git-folder-id> --branch main` (or click **Pull**).
+The Web Terminal disconnects after a while; reopen it from the Git folder dialog.
+
+Live objects from the first run: dashboard **NYC Care Access (dev)**, Genie space **NYC Care Access (dev)**, app **access-ops-dev**.

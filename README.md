@@ -53,9 +53,9 @@ See the [setup guide](docs/setup/free-edition.md) for groups, secrets and Free E
 | 0 | Foundations: docs, CI, IaC | ✅ Scaffolded |
 | 1 | Mobility ETL | ✅ Running on Free Edition (9.4M trips) |
 | 2 | Health domain + PHI governance | ✅ Running: masks, row filter, tags |
-| 3 | Data products, ABAC, Delta Sharing | 🟡 Products live (k ≥ 11 enforced); ABAC + sharing next |
-| 4 | Lakebase + Access Ops app | 🧱 App written; Lakebase setup to do |
-| 5 | Dashboard, Genie, ML model | ⬜ Planned |
+| 3 | Data products, ABAC, Delta Sharing | ✅ Products live (k ≥ 11 enforced), ABAC on governed tag `phi`, internal share |
+| 4 | Lakebase + Access Ops app | ✅ Lakebase project, 2 synced tables, app deployed |
+| 5 | Dashboard, Genie, ML model | 🟡 Dashboard + Genie live; ML model next |
 | 6 | Prod CI/CD, audit, cost | 🟡 CI green, audit/lineage/cost views live; prod target next |
 | 7 | Enterprise stretch (paid trial) | ⬜ Planned |
 

@@ -49,23 +49,23 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 **Build**
 - [x] `src/pipelines/exchange/`: `zone_access_metrics`, `nemt_on_time_by_zone` with k >= 11 fail-mode expectation
 - [x] Data contracts in YAML, validated in CI
-- [ ] ABAC policies (`governance/abac/policies.sql`) replacing per-table masks
-- [ ] Delta Sharing share and recipient for the exchange products
+- [x] ABAC policies (`governance/abac/policies.sql`) replacing per-table masks
+- [x] Delta Sharing share for the exchange products (recipient needs external sharing enabled on the metastore; kept internal on purpose)
 
 **Demo:** add a new table with a tagged column and show it is masked automatically. Break the k-anonymity rule and show the pipeline refuses to publish.
 
 ## Phase 4: Serving with Lakebase
 **Build**
-- [ ] Lakebase project, plus synced tables from `health_dev.gold.fct_nemt_rides` and `exchange` products
-- [ ] `apps/access-ops`: Streamlit app reading Lakebase, writing coordinator notes back
-- [ ] Bundle resource for the app
+- [x] Lakebase project, plus synced tables from `health_dev.gold.fct_nemt_rides` and `exchange` products
+- [x] `apps/access-ops`: Streamlit app reading Lakebase, writing coordinator notes back
+- [x] Bundle resource for the app
 
 **Demo:** look up a patient's upcoming rides in the app, add a note, and show the note queried back in the lakehouse.
 
 ## Phase 5: BI and AI
 **Build**
-- [ ] AI/BI dashboard "NYC Care Access" (bundle-managed `.lvdash.json`)
-- [ ] Genie space with instructions, sample questions and trusted SQL
+- [x] AI/BI dashboard "NYC Care Access" (bundle-managed `.lvdash.json`)
+- [x] Genie space with instructions, sample questions and trusted SQL
 - [ ] Late-arrival classifier (scikit-learn), logged with MLflow and registered in UC (`health_dev.ml.nemt_late_model`)
 
 **Demo:** ask Genie "which Bronx zones have the worst on-time rate in winter?", then show the model's lineage back to the feature table.

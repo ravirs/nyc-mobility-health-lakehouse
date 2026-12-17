@@ -63,6 +63,14 @@ RETURN is_account_group_member('phi_readers')
 ### 4. ABAC policies (`governance/abac/policies.sql`)
 Tag-driven policies at catalog scope. One policy replaces dozens of per-column `ALTER TABLE ... SET MASK` statements, and it covers tables that do not exist yet. This is the *scalable* answer to "how do you govern 10,000 tables?".
 
+Verified on Free Edition: a **governed tag** `phi` (allowed values `direct_identifier`, `quasi_identifier`, `clinical`) plus two catalog-level policies. `governance/abac/demo.sql` creates a brand-new table, tags two columns, and they come back `***REDACTED***` with no per-table mask. ABAC coexists with the inline masks and row filter on `silver.patients`.
+
+### 4b. Delta Sharing (`governance/sql/20_sharing.sql`)
+Share `nyc_care_access_<env>` contains only the two exchange materialized views (`ALTER SHARE ... ADD MATERIALIZED VIEW`). Creating a recipient needs **external Delta Sharing** enabled on the metastore. It is off by default on Free Edition and we left it off on purpose: no data leaves the workspace in the demo. The recipient statements are in the file, commented, ready for a paid workspace.
+
+### 4c. Lakebase: governance does not travel
+UC masks and row filters stop at the synced-table boundary. The Access Ops app therefore gets its own Postgres role (the app service principal), least-privilege grants (`lakebase/grant_app.sql`: SELECT on synced tables, INSERT on notes only) and enforces borough scope itself from `care_region_*` group membership.
+
 ### 5. Data product guardrails
 Each exchange product has a YAML contract (`contracts/`) and a pipeline expectation `EXPECT (patient_count >= 11) ON VIOLATION FAIL UPDATE`. A small cell can never be published.
 
