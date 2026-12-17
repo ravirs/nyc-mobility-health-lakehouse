@@ -18,16 +18,24 @@ st.set_page_config(page_title="Access Ops", layout="wide")
 w = WorkspaceClient()
 
 
-def user_boroughs(email: str) -> list[str]:
-    """Boroughs the signed-in coordinator may see, from care_region_* group membership."""
+def user_boroughs(email: str) -> tuple[list[str], str | None]:
+    """Boroughs the signed-in coordinator may see, from care_region_* / phi_readers group membership.
+
+    Reads group members with the app's own service principal (SCIM), so it works without
+    user-token scopes. Returns (boroughs, error) and fails closed.
+    """
     try:
-        me = w.users.list(filter=f'userName eq "{email}"', attributes="groups")
-        groups = {g.display for u in me for g in (u.groups or [])}
-    except Exception:  # noqa: BLE001
-        groups = set()
+        uid = next(iter(w.users.list(filter=f'userName eq "{email}"', attributes="id"))).id
+        groups = {
+            g.display_name
+            for g in w.groups.list(filter='displayName sw "care_region_" or displayName eq "phi_readers"', attributes="displayName,members")
+            if any(m.value == uid for m in (g.members or []))
+        }
+    except Exception as e:  # noqa: BLE001
+        return [], f"group lookup failed: {e}"
     if "phi_readers" in groups:
-        return BOROUGHS
-    return [b for b in BOROUGHS if f"care_region_{b.lower().replace(' ', '_')}" in groups]
+        return BOROUGHS, None
+    return [b for b in BOROUGHS if f"care_region_{b.lower().replace(' ', '_')}" in groups], None
 
 
 @st.cache_resource(ttl=2700)  # OAuth tokens live 1 hour; reconnect before expiry
@@ -40,10 +48,12 @@ def connect():
 
 
 email = st.context.headers.get("X-Forwarded-Email", "local@example.com")
-allowed = user_boroughs(email)
+allowed, lookup_error = user_boroughs(email)
 
 st.title("NYC Care Access: ride operations")
 st.caption(f"Signed in as {email}. Scope: {', '.join(allowed) or 'none'}. All data is synthetic.")
+if lookup_error:
+    st.error(lookup_error)
 if not allowed:
     st.warning("You are not in any care_region_* group.")
     st.stop()
