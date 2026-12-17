@@ -222,7 +222,7 @@ See [ADR-0004](../adr/0004-terraform-vs-asset-bundles.md).
 | Free Edition blocks outbound downloads from the TLC CDN | Fallback to `samples.nyctaxi.trips`, or upload parquet to the volume by hand (documented) |
 | Free Edition compute quota exhausted mid-demo | Small default date window; pre-run pipelines before interviews; demo from materialized results |
 | ABAC syntax or availability changes | Classic row filters and column masks are implemented too; ABAC is an additive layer |
-| System tables not enabled on Free Edition | Audit views are written defensively and documented as a trial feature if missing |
+| System tables not enabled on Free Edition | Verified working on Free Edition (Dec 2026); audit views are still created defensively |
 
 ## 11. Phased delivery
 

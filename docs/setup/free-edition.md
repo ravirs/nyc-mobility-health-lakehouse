@@ -20,12 +20,17 @@ Free Edition is free, permanent and needs no credit card. It covers everything u
 Settings > Identity and access > Groups > **Add group**. Create:
 `platform_admins`, `mobility_engineers`, `health_engineers`, `phi_readers`, `care_coordinators`, `analysts`, `auditors`, `care_region_bronx`, `care_region_brooklyn`, `care_region_manhattan`, `care_region_queens`, `care_region_staten_island`.
 
+The four other `care_region_*` groups are optional until you demo more boroughs.
+
 Add yourself to `platform_admins`, `mobility_engineers`, `health_engineers` and `phi_readers` to start. To demo masking, remove yourself from `phi_readers` and add yourself to `care_coordinators` and `care_region_bronx`.
 
 !!! tip "Testing as another user"
     Invite a second email address (Settings > Identity and access > Users) and put it in `analysts`. Signing in as that user is the most convincing masking demo.
 
-## 3. Local tools
+## 3. Tools: no local install needed
+The easiest path is the workspace itself: **Workspace > Create > Git folder** with this repo's URL, then open the Git folder's **Web Terminal**. It has the Databricks CLI already authenticated, so every `databricks bundle ...` command below works there as is.
+
+Or, from your laptop:
 ```bash
 # Databricks CLI (bundles)
 curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
@@ -35,18 +40,26 @@ databricks auth login --host https://dbc-xxxxxxxx-xxxx.cloud.databricks.com
 ```
 
 ## 4. Create catalogs, schemas, volumes and governance functions
-Either:
+Pipelines can only be created once their catalogs exist, so the very first deploy is a two-step bootstrap:
 
-- **Terraform:** `cd terraform/workspace && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform apply`, then run the governance job with `skip_grants=true`, or
-- **SQL only:** `databricks bundle deploy && databricks bundle run apply_governance` (runs `governance/sql/01–05`).
+```bash
+databricks bundle deploy -t dev          # creates the governance job; pipelines fail with CATALOG_DOES_NOT_EXIST (expected)
+databricks bundle run -t dev apply_governance
+databricks bundle deploy -t dev          # now creates the 3 pipelines and the daily job
+```
+
+Alternatively create the catalogs with **Terraform** first (`cd terraform/workspace && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform apply`) and run the governance job with `skip_grants=true`.
 
 Use one or the other for grants: Terraform's `databricks_grants` is authoritative and will remove grants it does not know about.
 
 ## 5. Run the pipelines
 ```bash
-databricks bundle deploy -t dev
 databricks bundle run -t dev daily_refresh
 ```
+First run on Free Edition takes about 10 minutes. Reference numbers from the first successful run (Jan–Mar 2024): 9.6M raw trips, 9.4M valid trips (8.4K dropped by expectations, 136K fare warnings), 241K zone-hour rows, 101K zone-pair travel-time cells, 2K synthetic patients, 32K NEMT rides, 102 k-anonymous zone-month cells.
+
+!!! note "Source-linked deployments"
+    Deploying from a workspace Git folder links the pipelines and jobs to the folder's files. After you push a change to GitHub, **Pull** in the Git folder and the next run picks it up, with no redeploy needed unless `databricks.yml` or `resources/` changed.
 This lands TLC data, runs the mobility pipeline, generates synthetic health data from the real travel times, runs the health and exchange pipelines, applies tags and builds the audit views.
 
 ## 6. Connect GitHub Actions

@@ -20,34 +20,35 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 - [x] Repo structure, design doc, ADRs, this plan
 - [x] GitHub Pages site (MkDocs Material)
 - [x] CI: lint, unit tests, `databricks bundle validate`
-- [ ] Sign up for Databricks Free Edition ([setup guide](../setup/free-edition.md))
-- [ ] Create groups, a personal access token and GitHub secrets
-- [ ] `terraform apply` (or run `governance/sql/01_catalogs.sql`) to create catalogs, schemas and volumes
+- [x] Sign up for Databricks Free Edition ([setup guide](../setup/free-edition.md))
+- [x] Create groups (workspace UI)
+- [ ] Add a personal access token and GitHub secrets for CI deploys
+- [x] `terraform apply` (or run `governance/sql/01_catalogs.sql`) to create catalogs, schemas and volumes
 
 **Demo:** the docs site, the ADRs, and a green CI run.
 
 ## Phase 1: Mobility ETL
 **Build**
-- [ ] `src/ingestion/ingest_tlc.py`: download TLC parquet into `mobility_dev.landing.raw` (fallback to `samples.nyctaxi.trips`)
-- [ ] `src/pipelines/mobility/`: bronze (Auto Loader), silver (expectations, dedupe), gold (`dim_zone` SCD2, hourly facts, travel time matrix)
-- [ ] Liquid clustering on `silver.trips`
-- [ ] Job `daily_refresh` runs ingestion, then the pipeline
+- [x] `src/ingestion/ingest_tlc.py`: download TLC parquet into `mobility_dev.landing.raw` (fallback to `samples.nyctaxi.trips`)
+- [x] `src/pipelines/mobility/`: bronze (Auto Loader), silver (expectations, dedupe), gold (`dim_zone` SCD2, hourly facts, travel time matrix)
+- [x] Liquid clustering on `silver.trips`
+- [x] Job `daily_refresh` runs ingestion, then the pipeline
 
 **Demo:** pipeline graph, expectation metrics in the event log, the SCD2 history for a changed zone, lineage from volume to gold.
 
 ## Phase 2: Health domain + PHI governance
 **Build**
-- [ ] Load Synthea CSVs into `health_dev.landing.raw` and run `generate_nemt.py`
-- [ ] `src/pipelines/health/`: bronze to gold, `dim_facility` SCD2, `fct_nemt_rides` with on-time flag
-- [ ] Tags on every PHI column (`governance/sql/03_tags.sql`)
-- [ ] Column masks and borough row filters (`04_masks.sql`, `05_row_filters.sql`)
+- [x] Generate synthetic health data into `health_dev.landing.raw` (`load_health.py`)
+- [x] `src/pipelines/health/`: bronze to gold, `dim_facility` SCD2, `fct_nemt_rides` with on-time flag
+- [x] Tags on every PHI column (`governance/sql/03_tags.sql`)
+- [x] Column masks and borough row filters (`04_masks.sql`, `05_row_filters.sql`)
 
 **Demo:** query `silver.patients` as yourself, then impersonate an analyst (or remove yourself from `phi_readers`) and show masked names and filtered rows.
 
 ## Phase 3: Data products, ABAC and sharing
 **Build**
-- [ ] `src/pipelines/exchange/`: `zone_access_metrics`, `nemt_on_time_by_zone` with k >= 11 fail-mode expectation
-- [ ] Data contracts in YAML, validated in CI
+- [x] `src/pipelines/exchange/`: `zone_access_metrics`, `nemt_on_time_by_zone` with k >= 11 fail-mode expectation
+- [x] Data contracts in YAML, validated in CI
 - [ ] ABAC policies (`governance/abac/policies.sql`) replacing per-table masks
 - [ ] Delta Sharing share and recipient for the exchange products
 
@@ -72,8 +73,8 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 ## Phase 6: Operate
 **Build**
 - [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal
-- [ ] Audit views: PHI access log and exchange lineage (`ops/sql/`)
-- [ ] Cost view by `data_domain` tag
+- [x] Audit views: PHI access log and exchange lineage (`ops/sql/`)
+- [x] Cost view by `data_domain` tag
 - [ ] Runbook: how to backfill, reprocess a bad file, and rotate secrets
 
 **Demo:** a merged PR flowing to prod, plus the audit view showing who read PHI today.
