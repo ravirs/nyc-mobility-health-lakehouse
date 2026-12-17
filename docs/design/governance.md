@@ -64,7 +64,7 @@ RETURN is_account_group_member('phi_readers')
 Tag-driven policies at catalog scope. One policy replaces dozens of per-column `ALTER TABLE ... SET MASK` statements, and it covers tables that do not exist yet. This is the *scalable* answer to "how do you govern 10,000 tables?".
 
 ### 5. Data product guardrails
-Each exchange product has a YAML contract (`src/pipelines/exchange/contracts/`) and a pipeline expectation `EXPECT (patient_count >= 11) ON VIOLATION FAIL UPDATE`. A small cell can never be published.
+Each exchange product has a YAML contract (`contracts/`) and a pipeline expectation `EXPECT (patient_count >= 11) ON VIOLATION FAIL UPDATE`. A small cell can never be published.
 
 ### 6. Audit and lineage (`ops/sql/`)
 - `ops_<env>.audit.phi_access_log`: reads of tables tagged `sensitivity=restricted`, from `system.access.audit`.

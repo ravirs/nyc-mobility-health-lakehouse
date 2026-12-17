@@ -5,7 +5,7 @@ import os
 import yaml
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-CONTRACTS = sorted(glob.glob(os.path.join(ROOT, "src/pipelines/exchange/contracts/*.yml")))
+CONTRACTS = sorted(glob.glob(os.path.join(ROOT, "contracts/*.yml")))
 FORBIDDEN = {"patient_id", "ssn", "first_name", "last_name", "address", "birth_date"}
 
 

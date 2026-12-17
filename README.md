@@ -25,6 +25,7 @@ databricks.yml            Asset Bundle (dev / prod targets)
 resources/                Pipelines, jobs, apps
 src/ingestion/            TLC download, synthetic health data loader
 src/pipelines/            mobility | health | exchange (bronze → silver → gold → products)
+contracts/                YAML data contracts for exchange products (validated in CI)
 src/common/               Pure-Python generator and privacy helpers (unit tested)
 governance/               Catalogs, grants, masks, row filters, tags, ABAC (as code)
 terraform/workspace/      Catalogs, schemas, volumes, grants
