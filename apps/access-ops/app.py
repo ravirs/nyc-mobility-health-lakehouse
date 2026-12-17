@@ -74,7 +74,10 @@ if not allowed:
 
 conn = connect()
 borough = st.selectbox("Borough", allowed)
-day = st.date_input("Appointment date")
+latest = pd.read_sql(
+    f"SELECT max(appointment_ts)::date AS d FROM {SCHEMA}.nemt_rides WHERE patient_borough = %(b)s", conn, params={"b": borough}
+)["d"].iloc[0]
+day = st.date_input("Appointment date", value=latest)
 
 rides = pd.read_sql(
     f"""SELECT ride_id, appointment_ts, scheduled_pickup_ts, actual_pickup_ts, minutes_late, on_time, vendor
