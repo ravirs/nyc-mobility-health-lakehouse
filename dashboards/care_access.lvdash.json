@@ -18,7 +18,7 @@
         "SELECT borough,\n",
         "  round(avg(minutes_to_nearest_facility), 1) AS avg_minutes,\n",
         "  round(avg(p90_minutes_to_nearest_facility), 1) AS p90_minutes\n",
-        "FROM exchange_dev.products.zone_access_metrics WHERE borough IS NOT NULL GROUP BY borough\n"
+        "FROM exchange_dev.products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY borough\n"
       ]
     },
     {
@@ -68,7 +68,7 @@
             "x": 0,
             "y": 0,
             "width": 6,
-            "height": 2
+            "height": 3
           }
         },
         {
@@ -95,19 +95,19 @@
               "encodings": {
                 "value": {
                   "fieldName": "zones_covered",
-                  "displayName": "Taxi zones covered"
+                  "displayName": "Zones covered"
                 }
               },
               "frame": {
                 "showTitle": true,
-                "title": "Taxi zones covered"
+                "title": "Zones covered"
               }
             }
           },
           "position": {
             "x": 0,
-            "y": 2,
-            "width": 2,
+            "y": 3,
+            "width": 1,
             "height": 3
           }
         },
@@ -135,19 +135,19 @@
               "encodings": {
                 "value": {
                   "fieldName": "avg_minutes_to_care",
-                  "displayName": "Avg minutes to nearest facility"
+                  "displayName": "Avg min to care"
                 }
               },
               "frame": {
                 "showTitle": true,
-                "title": "Avg minutes to nearest facility"
+                "title": "Avg min to care"
               }
             }
           },
           "position": {
-            "x": 2,
-            "y": 2,
-            "width": 1,
+            "x": 1,
+            "y": 3,
+            "width": 2,
             "height": 3
           }
         },
@@ -175,19 +175,19 @@
               "encodings": {
                 "value": {
                   "fieldName": "nemt_rides_published",
-                  "displayName": "NEMT rides (published cells)"
+                  "displayName": "NEMT rides"
                 }
               },
               "frame": {
                 "showTitle": true,
-                "title": "NEMT rides (published cells)"
+                "title": "NEMT rides"
               }
             }
           },
           "position": {
             "x": 3,
-            "y": 2,
-            "width": 2,
+            "y": 3,
+            "width": 1,
             "height": 3
           }
         },
@@ -215,19 +215,19 @@
               "encodings": {
                 "value": {
                   "fieldName": "nemt_on_time_rate",
-                  "displayName": "NEMT on-time rate"
+                  "displayName": "On-time rate"
                 }
               },
               "frame": {
                 "showTitle": true,
-                "title": "NEMT on-time rate"
+                "title": "On-time rate"
               }
             }
           },
           "position": {
-            "x": 5,
-            "y": 2,
-            "width": 1,
+            "x": 4,
+            "y": 3,
+            "width": 2,
             "height": 3
           }
         },
@@ -280,7 +280,7 @@
           },
           "position": {
             "x": 0,
-            "y": 5,
+            "y": 6,
             "width": 3,
             "height": 6
           }
@@ -345,7 +345,7 @@
           },
           "position": {
             "x": 3,
-            "y": 5,
+            "y": 6,
             "width": 3,
             "height": 6
           }
@@ -402,7 +402,7 @@
           },
           "position": {
             "x": 0,
-            "y": 11,
+            "y": 12,
             "width": 3,
             "height": 8
           }
@@ -467,7 +467,7 @@
           },
           "position": {
             "x": 3,
-            "y": 11,
+            "y": 12,
             "width": 3,
             "height": 8
           }
