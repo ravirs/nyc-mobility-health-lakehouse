@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {"id": "01f1f9d200000000000000000000a001", "question": ["Which 10 taxi zones have the longest travel time to the nearest healthcare facility?"]},
+      {"id": "01f1f9d200000000000000000000a002", "question": ["How does time to care in the Bronx change by hour of day?"]},
+      {"id": "01f1f9d200000000000000000000a003", "question": ["Which borough had the lowest NEMT on-time rate in March 2024?"]},
+      {"id": "01f1f9d200000000000000000000a004", "question": ["Is there a relationship between taxi trip volume and travel time to care by zone?"]}
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {"identifier": "exchange_${env}.products.zone_access_metrics",
+       "description": ["One row per pickup taxi zone and hour of day: minutes to the nearest healthcare facility by taxi, from 9.4M real NYC TLC trips."]},
+      {"identifier": "exchange_${env}.products.nemt_on_time_by_zone",
+       "description": ["Non-emergency medical transport punctuality by pickup zone, borough and month. Synthetic health data; cells with fewer than 11 patients are suppressed."]},
+      {"identifier": "mobility_${env}.gold.fct_zone_hourly",
+       "description": ["Taxi trips, revenue and median duration per pickup zone per hour."]},
+      {"identifier": "mobility_${env}.gold.dim_zone",
+       "description": ["NYC TLC taxi zones (SCD type 2). Use rows where __END_AT IS NULL for the current version."]}
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {"id": "01f1f9d200000000000000000000b001", "content": [
+        "Zone names and boroughs come from mobility gold dim_zone; filter to __END_AT IS NULL. ",
+        "Join on location_id = pu_location_id. Exclude boroughs 'Unknown', 'N/A' and 'EWR' unless asked. ",
+        "on_time_rate and missed_appointment_rate are fractions; show them as percentages and weight by rides when aggregating. ",
+        "Never try to identify individual patients: the health data here is aggregated and synthetic."]}
+    ],
+    "example_question_sqls": [
+      {"id": "01f1f9d200000000000000000000c001",
+       "question": ["Average minutes to nearest facility by borough"],
+       "sql": ["SELECT borough, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
+               "FROM exchange_${env}.products.zone_access_metrics\n",
+               "WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island')\n",
+               "GROUP BY borough ORDER BY avg_minutes DESC"]}
+    ]
+  }
+}
