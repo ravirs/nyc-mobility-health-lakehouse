@@ -66,13 +66,14 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 **Build**
 - [x] AI/BI dashboard "NYC Care Access" (bundle-managed `.lvdash.json`)
 - [x] Genie space with instructions, sample questions and trusted SQL
-- [ ] Late-arrival classifier (scikit-learn), logged with MLflow and registered in UC (`health_dev.ml.nemt_late_model`)
+- [x] Late-arrival classifier (scikit-learn), logged with MLflow and registered in UC (`health_dev.ml.nemt_late_model`, alias `champion`), job `train_late_model`
 
 **Demo:** ask Genie "which Bronx zones have the worst on-time rate in winter?", then show the model's lineage back to the feature table.
 
 ## Phase 6: Operate
 **Build**
-- [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal
+- [x] `prod` target deployed and run (`*_prod` catalogs, governance + ABAC, daily_refresh_prod green)
+- [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal (needs GitHub secrets)
 - [x] Audit views: PHI access log and exchange lineage (`ops/sql/`)
 - [x] Cost view by `data_domain` tag
 - [ ] Runbook: how to backfill, reprocess a bad file, and rotate secrets

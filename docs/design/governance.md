@@ -65,6 +65,8 @@ Tag-driven policies at catalog scope. One policy replaces dozens of per-column `
 
 Verified on Free Edition: a **governed tag** `phi` (allowed values `direct_identifier`, `quasi_identifier`, `clinical`) plus two catalog-level policies. `governance/abac/demo.sql` creates a brand-new table, tags two columns, and they come back `***REDACTED***` with no per-table mask. ABAC coexists with the inline masks and row filter on `silver.patients`.
 
+**Lesson learned (good interview story):** a catalog-wide mask also applies to the *pipeline's own* read of `bronze.patients_raw`. After ABAC went live, the health pipeline saw `***REDACTED***` SSNs and its `synthetic_ssn` fail-mode expectation stopped the update. Fix: the policies exempt `health_engineers`, and the pipeline's run-as identity belongs to that group (a service principal in production). Expectations caught a governance change before bad data was published.
+
 ### 4b. Delta Sharing (`governance/sql/20_sharing.sql`)
 Share `nyc_care_access_<env>` contains only the two exchange materialized views (`ALTER SHARE ... ADD MATERIALIZED VIEW`). Creating a recipient needs **external Delta Sharing** enabled on the metastore. It is off by default on Free Edition and we left it off on purpose: no data leaves the workspace in the demo. The recipient statements are in the file, commented, ready for a paid workspace.
 
