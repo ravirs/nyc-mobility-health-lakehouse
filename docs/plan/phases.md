@@ -22,7 +22,7 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 - [x] CI: lint, unit tests, `databricks bundle validate`
 - [x] Sign up for Databricks Free Edition ([setup guide](../setup/free-edition.md))
 - [x] Create groups (workspace UI)
-- [ ] Add a personal access token and GitHub secrets for CI deploys
+- [x] GitHub secrets for CI deploys (service principal instead of a personal token)
 - [x] `terraform apply` (or run `governance/sql/01_catalogs.sql`) to create catalogs, schemas and volumes
 
 **Demo:** the docs site, the ADRs, and a green CI run.
@@ -73,7 +73,7 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 ## Phase 6: Operate
 **Build**
 - [x] `prod` target deployed and run (`*_prod` catalogs, governance + ABAC, daily_refresh_prod green)
-- [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal (workflow ready; needs the SP and GitHub secrets)
+- [x] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as the `github-deploy` service principal (OAuth M2M), then run `apply_governance`
 - [x] Audit views: PHI access log and exchange lineage (`ops/sql/`)
 - [x] Cost view by `data_domain` tag
 - [x] [Runbook](../setup/runbook.md): backfill, reprocess a bad file, rotate secrets, PHI incident

@@ -63,7 +63,7 @@ See the [setup guide](docs/setup/free-edition.md) for groups, secrets and Free E
 | 3 | Data products, ABAC, Delta Sharing | ✅ Products live (k ≥ 11 enforced), ABAC on governed tag `phi`, internal share |
 | 4 | Lakebase + Access Ops app | ✅ Lakebase project, 2 synced tables, app deployed |
 | 5 | Dashboard, Genie, ML model | ✅ Dashboard, Genie, late-pickup model (AUC 0.66) in UC |
-| 6 | Prod CI/CD, audit, cost | 🟡 Prod target live (`*_prod`, same row counts as dev); CI deploy to prod needs GitHub secrets |
+| 6 | Prod CI/CD, audit, cost | ✅ Merges to `main` deploy prod as a service principal; audit and cost views; [runbook](docs/setup/runbook.md) |
 | 7 | Enterprise stretch (paid trial) | ⬜ Planned |
 
 ## Data
