@@ -17,6 +17,21 @@ Use the [Live demo hub](../demo.md) as your launcher: it has one link per step b
 | 8–9 | GitHub: PR → CI → deploy | IaC split (Terraform vs bundles), environments |
 | 9–10 | `ops_dev.audit.phi_access_log` and cost by domain | "Who read PHI today?" in one query |
 
+## 3-minute screen recording script
+
+Record at 1080p with the [Live demo hub](../demo.md) open in one tab and everything else pre-loaded and warmed up. Narrate in the first person. Each line below is roughly what you say while the screen shows that view.
+
+| Time | Screen | Say |
+|---|---|---|
+| 0:00–0:15 | Docs home, architecture diagram | "Can New Yorkers get to their medical care? I built a governed Databricks lakehouse to answer that, joining 9 million taxi trips with synthetic patient transport data." |
+| 0:15–0:40 | Mobility pipeline graph (prod) | "Lakeflow pipelines: Auto Loader into bronze, expectations that drop or warn, an SCD2 zone dimension, and gold as materialized views. Prod refreshes end to end in five minutes on serverless." |
+| 0:40–1:10 | Policies tab on `health_prod.silver.patients` | "PHI stays in the health catalog. Two ABAC policies mask every column tagged as an identifier, on any table, new ones included. Fun fact: the first run masked the pipeline's own read and broke the build, so the run-as identity is now an explicit exemption." |
+| 1:10–1:30 | Lineage graph of `zone_access_metrics` | "Domains meet only through k-anonymous data products in an exchange catalog. The pipeline refuses to publish a cell under k = 11, and contracts are checked in CI." |
+| 1:30–2:00 | Dashboard, then Genie answering the top-10 zones question | "Analysts get a dashboard and a Genie space on the products, never the PHI. Bellerose, Queens is 99 minutes from care." |
+| 2:00–2:25 | Access Ops app, expand "How was my scope decided?" | "Coordinators use a Databricks App on Lakebase Postgres. Unity Catalog row filters don't travel to Postgres, so the app derives the borough from the user's groups and fails closed." |
+| 2:25–2:45 | Model version 3 in Unity Catalog | "A late-pickup model in the UC registry. AUC 0.52 at first told me the synthetic data had no signal, so I fixed the generator, not the model." |
+| 2:45–3:00 | GitHub Actions: CI + Deploy green, ADR-0007 | "Everything deploys from Git. Merges go to prod as a service principal. The enterprise target, with PrivateLink, customer keys and a workspace per environment, is designed and in validated Terraform." |
+
 ## Questions to expect, and the answer in this repo
 
 **Why a catalog per domain and environment, not a schema?**
@@ -45,6 +60,6 @@ Serverless with small windows, `data_domain` tags on every job and pipeline, the
 
 ## Public portfolio checklist
 - [x] Docs site live on GitHub Pages, with a [Live demo hub](../demo.md)
-- [ ] 3-minute screen recording of the demo linked from the README
+- [ ] 3-minute screen recording of the demo linked from the README (script above)
 - [ ] LinkedIn post: problem, architecture diagram, one governance insight, link
 - [ ] Pin the repo on your GitHub profile
