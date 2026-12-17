@@ -1,0 +1,64 @@
+resources:
+  jobs:
+    apply_governance:
+      name: apply_governance_${var.env}
+      description: Creates catalogs/schemas (if Terraform is not used), tags, masks, row filters and ABAC policies.
+      tasks:
+        - task_key: apply_sql
+          notebook_task:
+            notebook_path: ../governance/apply_governance.py
+            base_parameters:
+              env: ${var.env}
+              stage: foundation
+              include_abac: "false"
+
+    daily_refresh:
+      name: daily_refresh_${var.env}
+      # Free Edition allows one active pipeline per type, so domain pipelines run in sequence.
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: America/New_York
+        pause_status: PAUSED
+      tasks:
+        - task_key: ingest_tlc
+          notebook_task:
+            notebook_path: ../src/ingestion/ingest_tlc.py
+            base_parameters:
+              env: ${var.env}
+              months: ${var.tlc_months}
+        - task_key: mobility_pipeline
+          depends_on: [{task_key: ingest_tlc}]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.mobility_pipeline.id}
+        - task_key: load_health
+          depends_on: [{task_key: mobility_pipeline}]
+          notebook_task:
+            notebook_path: ../src/ingestion/load_health.py
+            base_parameters:
+              env: ${var.env}
+              patients: "2000"
+        - task_key: health_pipeline
+          depends_on: [{task_key: load_health}]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.health_pipeline.id}
+        - task_key: exchange_pipeline
+          depends_on: [{task_key: health_pipeline}]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.exchange_pipeline.id}
+        - task_key: classify
+          depends_on: [{task_key: exchange_pipeline}]
+          notebook_task:
+            notebook_path: ../governance/apply_governance.py
+            base_parameters:
+              env: ${var.env}
+              stage: classify
+              include_abac: "false"
+        - task_key: refresh_ops_views
+          depends_on: [{task_key: classify}]
+          notebook_task:
+            notebook_path: ../ops/apply_ops_views.py
+            base_parameters:
+              env: ${var.env}
+      tags:
+        data_domain: platform

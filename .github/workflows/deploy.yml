@@ -1,0 +1,42 @@
+name: Deploy
+
+# dev: every push to main. prod: manual approval through the "prod" GitHub environment.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "mkdocs.yml", "README.md"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Bundle target
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+concurrency: deploy-${{ github.event.inputs.target || 'dev' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target || 'dev' }}
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      # Prefer a service principal (OAuth M2M); fall back to a PAT on Free Edition.
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      TARGET: ${{ github.event.inputs.target || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when the workspace is not configured
+        if: env.DATABRICKS_HOST == ''
+        run: echo "No DATABRICKS_HOST secret; nothing to deploy." && exit 0
+      - if: env.DATABRICKS_HOST != ''
+        uses: databricks/setup-cli@main
+      - if: env.DATABRICKS_HOST != ''
+        run: databricks bundle validate -t "$TARGET"
+      - if: env.DATABRICKS_HOST != ''
+        run: databricks bundle deploy -t "$TARGET"
+      - name: Apply governance foundation
+        if: env.DATABRICKS_HOST != ''
+        run: databricks bundle run -t "$TARGET" apply_governance

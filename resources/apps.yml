@@ -1,0 +1,7 @@
+# Phase 4. Uncomment once the Lakebase project and synced tables exist (see lakebase/README.md).
+# resources:
+#   apps:
+#     access_ops:
+#       name: access-ops-${var.env}
+#       description: Care coordinator app backed by Lakebase
+#       source_code_path: ../apps/access-ops

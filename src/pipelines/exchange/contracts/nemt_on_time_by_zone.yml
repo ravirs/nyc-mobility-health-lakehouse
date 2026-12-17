@@ -1,0 +1,22 @@
+product: nemt_on_time_by_zone
+version: 1.0.0
+owner: health_engineers
+domain: exchange
+description: NEMT punctuality and missed appointments by pickup zone and month.
+grain: [pu_location_id, appointment_month]
+classification: internal
+privacy:
+  derived_from_phi: true
+  k_anonymity: 11
+  identifiers_allowed: false
+freshness_sla_hours: 24
+columns:
+  - {name: pu_location_id, type: int, nullable: false}
+  - {name: borough, type: string}
+  - {name: appointment_month, type: timestamp, nullable: false}
+  - {name: patient_count, type: bigint, nullable: false}
+  - {name: rides, type: bigint}
+  - {name: on_time_rate, type: decimal}
+  - {name: missed_appointment_rate, type: decimal}
+  - {name: median_minutes_late, type: double}
+consumers: [analysts, research_partner_share]

@@ -1,0 +1,47 @@
+resources:
+  pipelines:
+    mobility_pipeline:
+      name: mobility_${var.env}
+      catalog: mobility_${var.env}
+      schema: bronze
+      serverless: true
+      channel: CURRENT
+      photon: true
+      libraries:
+        - glob:
+            include: ../src/pipelines/mobility/**
+      configuration:
+        landing_root: /Volumes/mobility_${var.env}/landing/raw
+      tags:
+        data_domain: mobility
+
+    health_pipeline:
+      name: health_${var.env}
+      catalog: health_${var.env}
+      schema: bronze
+      serverless: true
+      channel: CURRENT
+      libraries:
+        - glob:
+            include: ../src/pipelines/health/**
+      configuration:
+        landing_root: /Volumes/health_${var.env}/landing/raw
+        gov: health_${var.env}.governance
+      tags:
+        data_domain: health
+
+    exchange_pipeline:
+      name: exchange_${var.env}
+      catalog: exchange_${var.env}
+      schema: products
+      serverless: true
+      channel: CURRENT
+      libraries:
+        - glob:
+            include: ../src/pipelines/exchange/**
+      configuration:
+        mobility_catalog: mobility_${var.env}
+        health_catalog: health_${var.env}
+        k_threshold: "11"
+      tags:
+        data_domain: exchange

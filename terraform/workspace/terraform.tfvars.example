@@ -1,0 +1,3 @@
+databricks_host = "https://dbc-xxxxxxxx-xxxx.cloud.databricks.com"
+env             = "dev"
+manage_grants   = false # flip to true once the groups exist

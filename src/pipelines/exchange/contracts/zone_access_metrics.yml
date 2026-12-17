@@ -1,0 +1,18 @@
+product: zone_access_metrics
+version: 1.0.0
+owner: health_engineers
+domain: exchange
+description: Travel time from each NYC taxi zone to the nearest healthcare facility, by hour of day.
+grain: [pu_location_id, hour_of_day]
+classification: internal
+freshness_sla_hours: 24
+columns:
+  - {name: pu_location_id, type: int, nullable: false}
+  - {name: borough, type: string}
+  - {name: zone_name, type: string}
+  - {name: hour_of_day, type: int, nullable: false}
+  - {name: minutes_to_nearest_facility, type: double}
+  - {name: nearest_facility_zone_id, type: int}
+  - {name: p90_minutes_to_nearest_facility, type: double}
+  - {name: observed_trips, type: bigint}
+consumers: [analysts, research_partner_share]

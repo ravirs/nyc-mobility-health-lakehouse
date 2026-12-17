@@ -1,0 +1,33 @@
+# Databricks Asset Bundle: workloads (pipelines, jobs, apps).
+# Platform objects (catalogs, schemas, volumes, grants) live in terraform/ (see ADR-0004).
+bundle:
+  name: nyc_mobility_health
+
+include:
+  - resources/*.yml
+
+variables:
+  env:
+    description: Environment suffix used in catalog names (mobility_<env>, health_<env>, ...)
+    default: dev
+  tlc_months:
+    description: Comma-separated TLC months to ingest (yyyy-mm)
+    default: "2024-01,2024-02,2024-03"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${DATABRICKS_HOST}
+    variables:
+      env: dev
+
+  prod:
+    mode: production
+    workspace:
+      host: ${DATABRICKS_HOST}
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      env: prod
+    # In CI this runs as a service principal; humans get read-only grants on *_prod.

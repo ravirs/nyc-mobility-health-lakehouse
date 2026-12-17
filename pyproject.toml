@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = ["apps/access-ops"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# Databricks notebooks use injected globals (spark, dbutils) and late imports between cells.
+per-file-ignores = { "src/ingestion/*.py" = ["F821", "E402", "I001"], "governance/*.py" = ["F821", "E402", "I001", "E702"], "ops/*.py" = ["F821", "E402", "I001"], "src/pipelines/**/*.py" = ["F821"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
