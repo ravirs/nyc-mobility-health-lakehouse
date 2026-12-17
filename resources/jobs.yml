@@ -12,6 +12,18 @@ resources:
               stage: foundation
               include_abac: "false"
 
+    train_late_model:
+      name: train_late_model_${var.env}
+      description: Trains the NEMT late-arrival classifier and registers it in Unity Catalog (alias champion).
+      tasks:
+        - task_key: train
+          notebook_task:
+            notebook_path: ../src/ml/train_late_model.py
+            base_parameters:
+              env: ${var.env}
+      tags:
+        data_domain: health
+
     daily_refresh:
       name: daily_refresh_${var.env}
       # Free Edition allows one active pipeline per type, so domain pipelines run in sequence.

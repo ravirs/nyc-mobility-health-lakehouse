@@ -1,18 +1,21 @@
 # Phase 4: Access Ops app on Lakebase. Requires lakebase/setup.sh to have run (project + synced tables).
 # The postgres resource makes Databricks create a Postgres role for the app's service principal and
 # inject PGHOST / PGDATABASE / PGUSER / PGPORT / PGSSLMODE. Table grants: lakebase/grant_app.sql.
-resources:
-  apps:
-    access_ops:
-      name: access-ops-${var.env}
-      description: Care coordinator app backed by Lakebase (synthetic data)
-      source_code_path: ../apps/access-ops
-      # On-behalf-of-user: the app reads the signed-in user's own groups for borough scoping.
-      user_api_scopes:
-        - iam.current-user:read
-      resources:
-        - name: lakebase-db
-          postgres:
-            branch: projects/access-ops/branches/production
-            database: projects/access-ops/branches/production/databases/databricks-postgres
-            permission: CAN_CONNECT_AND_CREATE
+# Dev only: Free Edition allows one Lakebase project, and synced tables exist for dev.
+targets:
+  dev:
+    resources:
+      apps:
+        access_ops:
+          name: access-ops-${var.env}
+          description: Care coordinator app backed by Lakebase (synthetic data)
+          source_code_path: ../apps/access-ops
+          # On-behalf-of-user: the app reads the signed-in user's own groups for borough scoping.
+          user_api_scopes:
+            - iam.current-user:read
+          resources:
+            - name: lakebase-db
+              postgres:
+                branch: projects/access-ops/branches/production
+                database: projects/access-ops/branches/production/databases/databricks-postgres
+                permission: CAN_CONNECT_AND_CREATE

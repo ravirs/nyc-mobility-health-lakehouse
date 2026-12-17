@@ -13,3 +13,5 @@ resources:
       file_path: ../dashboards/care_access.lvdash.json
       warehouse_id: ${var.warehouse_id}
       embed_credentials: false
+      # Queries use schema-qualified names; the catalog is set per target.
+      dataset_catalog: exchange_${var.env}

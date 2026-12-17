@@ -5,10 +5,10 @@
       "displayName": "Headline KPIs",
       "queryLines": [
         "SELECT\n",
-        "  (SELECT count(DISTINCT pu_location_id) FROM exchange_dev.products.zone_access_metrics) AS zones_covered,\n",
-        "  (SELECT round(avg(minutes_to_nearest_facility), 1) FROM exchange_dev.products.zone_access_metrics) AS avg_minutes_to_care,\n",
-        "  (SELECT sum(rides) FROM exchange_dev.products.nemt_on_time_by_zone) AS nemt_rides_published,\n",
-        "  (SELECT round(sum(on_time_rate * rides) / sum(rides), 3) FROM exchange_dev.products.nemt_on_time_by_zone) AS nemt_on_time_rate\n"
+        "  (SELECT count(DISTINCT pu_location_id) FROM products.zone_access_metrics) AS zones_covered,\n",
+        "  (SELECT round(avg(minutes_to_nearest_facility), 1) FROM products.zone_access_metrics) AS avg_minutes_to_care,\n",
+        "  (SELECT sum(rides) FROM products.nemt_on_time_by_zone) AS nemt_rides_published,\n",
+        "  (SELECT round(sum(on_time_rate * rides) / sum(rides), 3) FROM products.nemt_on_time_by_zone) AS nemt_on_time_rate\n"
       ]
     },
     {
@@ -18,7 +18,7 @@
         "SELECT borough,\n",
         "  round(avg(minutes_to_nearest_facility), 1) AS avg_minutes,\n",
         "  round(avg(p90_minutes_to_nearest_facility), 1) AS p90_minutes\n",
-        "FROM exchange_dev.products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY borough\n"
+        "FROM products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY borough\n"
       ]
     },
     {
@@ -26,7 +26,7 @@
       "displayName": "Access by hour of day",
       "queryLines": [
         "SELECT hour_of_day, borough, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
-        "FROM exchange_dev.products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY ALL\n"
+        "FROM products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY ALL\n"
       ]
     },
     {
@@ -34,7 +34,7 @@
       "displayName": "Hardest-to-reach zones",
       "queryLines": [
         "SELECT concat(zone_name, ' (', borough, ')') AS zone, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
-        "FROM exchange_dev.products.zone_access_metrics GROUP BY ALL ORDER BY avg_minutes DESC LIMIT 15\n"
+        "FROM products.zone_access_metrics GROUP BY ALL ORDER BY avg_minutes DESC LIMIT 15\n"
       ]
     },
     {
@@ -44,7 +44,7 @@
         "SELECT appointment_month, borough, sum(rides) AS rides,\n",
         "  round(sum(on_time_rate * rides) / sum(rides), 3) AS on_time_rate,\n",
         "  round(sum(missed_appointment_rate * rides) / sum(rides), 3) AS missed_appointment_rate\n",
-        "FROM exchange_dev.products.nemt_on_time_by_zone GROUP BY ALL\n"
+        "FROM products.nemt_on_time_by_zone GROUP BY ALL\n"
       ]
     }
   ],
