@@ -36,8 +36,8 @@ zones = [Zone(int(r.location_id), r.borough) for r in
          spark.sql(f"SELECT location_id, borough FROM mobility_{env}.gold.dim_zone WHERE __END_AT IS NULL").collect()]
 
 # Real median travel minutes by (pickup zone, dropoff zone, hour) from the mobility domain.
-tt = {(r.pu, r.do, r.hr): r.m for r in spark.sql(f"""
-    SELECT pu_location_id pu, do_location_id do, hour_of_day hr, median_duration_min m
+tt = {(r.pu_zone, r.do_zone, r.hr): r.m for r in spark.sql(f"""
+    SELECT pu_location_id pu_zone, do_location_id do_zone, hour_of_day hr, median_duration_min m
     FROM mobility_{env}.gold.fct_zone_pair_travel_time""").collect()}
 print(f"{len(zones)} zones, {len(tt)} travel-time cells")
 
