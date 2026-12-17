@@ -1,6 +1,7 @@
 name: Deploy
 
-# dev: every push to main. prod: manual approval through the "prod" GitHub environment.
+# prod: every merge to main, as a service principal, gated by the "prod" GitHub environment.
+# dev is source-linked to the workspace Git folder and deployed from there (or run this manually).
 on:
   push:
     branches: [main]
@@ -11,21 +12,21 @@ on:
         description: Bundle target
         type: choice
         options: [dev, prod]
-        default: dev
+        default: prod
 
-concurrency: deploy-${{ github.event.inputs.target || 'dev' }}
+concurrency: deploy-${{ github.event.inputs.target || 'prod' }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.target || 'dev' }}
+    environment: ${{ github.event.inputs.target || 'prod' }}
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       # Prefer a service principal (OAuth M2M); fall back to a PAT on Free Edition.
       DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-      TARGET: ${{ github.event.inputs.target || 'dev' }}
+      TARGET: ${{ github.event.inputs.target || 'prod' }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip when the workspace is not configured

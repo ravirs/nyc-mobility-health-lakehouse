@@ -73,10 +73,10 @@ Each phase ends with something you can **demo in under five minutes**. Phases 0 
 ## Phase 6: Operate
 **Build**
 - [x] `prod` target deployed and run (`*_prod` catalogs, governance + ABAC, daily_refresh_prod green)
-- [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal (needs GitHub secrets)
+- [ ] `deploy.yml`: on merge to `main`, deploy the bundle to the `prod` target as a service principal (workflow ready; needs the SP and GitHub secrets)
 - [x] Audit views: PHI access log and exchange lineage (`ops/sql/`)
 - [x] Cost view by `data_domain` tag
-- [ ] Runbook: how to backfill, reprocess a bad file, and rotate secrets
+- [x] [Runbook](../setup/runbook.md): backfill, reprocess a bad file, rotate secrets, PHI incident
 
 **Demo:** a merged PR flowing to prod, plus the audit view showing who read PHI today.
 

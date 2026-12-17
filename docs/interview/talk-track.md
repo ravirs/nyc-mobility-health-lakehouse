@@ -44,7 +44,7 @@ Streaming plus batch in one model, expectations, SCD2 and the event log built in
 Serverless with small windows, `data_domain` tags on every job and pipeline, the cost-by-domain view, and materialized views that refresh incrementally.
 
 ## Public portfolio checklist
-- [ ] Docs site live on GitHub Pages
+- [x] Docs site live on GitHub Pages, with a [Live demo hub](../demo.md)
 - [ ] 3-minute screen recording of the demo linked from the README
 - [ ] LinkedIn post: problem, architecture diagram, one governance insight, link
 - [ ] Pin the repo on your GitHub profile

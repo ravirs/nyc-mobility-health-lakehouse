@@ -49,12 +49,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - if: env.DATABRICKS_HOST != ''
         uses: databricks/setup-cli@main
       - if: env.DATABRICKS_HOST != ''
-        run: databricks bundle validate -t dev
+        run: databricks bundle validate -t prod
       - if: env.DATABRICKS_HOST == ''
         run: echo "DATABRICKS_HOST secret not set; skipping bundle validation."
