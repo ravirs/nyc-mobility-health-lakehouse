@@ -56,5 +56,3 @@ nav:
       - Databricks Free Edition: setup/free-edition.md
       - Operations runbook: setup/runbook.md
 
-exclude_docs: |
-  interview/
