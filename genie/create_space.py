@@ -16,7 +16,10 @@ HERE = pathlib.Path(__file__).parent
 
 
 def cli(*args: str) -> dict:
-    out = subprocess.check_output(["databricks", *args, "-o", "json"])
+    r = subprocess.run(["databricks", *args, "-o", "json"], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"databricks {args[0]} {args[1] if len(args) > 1 else ''} failed: {r.stderr.strip()}")
+    out = r.stdout
     return json.loads(out) if out.strip() else {}
 
 
