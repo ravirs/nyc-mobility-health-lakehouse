@@ -18,19 +18,28 @@ st.set_page_config(page_title="Access Ops", layout="wide")
 w = WorkspaceClient()
 
 
-def user_boroughs(email: str) -> tuple[list[str], str | None]:
-    """Boroughs the signed-in coordinator may see, from care_region_* / phi_readers group membership.
+def user_groups(email: str) -> set[str]:
+    """Group names of the signed-in user.
 
-    Reads group members with the app's own service principal (SCIM), so it works without
-    user-token scopes. Returns (boroughs, error) and fails closed.
+    Preferred: the user's own forwarded token (on-behalf-of-user, scope iam.current-user:read), which
+    returns the user's groups directly. Fallback: SCIM lookup with the app's service principal.
     """
+    token = st.context.headers.get("X-Forwarded-Access-Token")
+    if token:
+        me = WorkspaceClient(host=w.config.host, token=token, auth_type="pat").current_user.me()
+        return {g.display for g in (me.groups or [])}
+    uid = next(iter(w.users.list(filter=f'userName eq "{email}"', attributes="id"))).id
+    return {
+        g.display_name
+        for g in w.groups.list(filter='displayName sw "care_region_" or displayName eq "phi_readers"', attributes="displayName,members")
+        if any(m.value == uid for m in (g.members or []))
+    }
+
+
+def user_boroughs(email: str) -> tuple[list[str], str | None]:
+    """Boroughs the signed-in coordinator may see. Fails closed: (boroughs, error)."""
     try:
-        uid = next(iter(w.users.list(filter=f'userName eq "{email}"', attributes="id"))).id
-        groups = {
-            g.display_name
-            for g in w.groups.list(filter='displayName sw "care_region_" or displayName eq "phi_readers"', attributes="displayName,members")
-            if any(m.value == uid for m in (g.members or []))
-        }
+        groups = user_groups(email)
     except Exception as e:  # noqa: BLE001
         return [], f"group lookup failed: {e}"
     if "phi_readers" in groups:

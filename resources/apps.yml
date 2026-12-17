@@ -7,6 +7,9 @@ resources:
       name: access-ops-${var.env}
       description: Care coordinator app backed by Lakebase (synthetic data)
       source_code_path: ../apps/access-ops
+      # On-behalf-of-user: the app reads the signed-in user's own groups for borough scoping.
+      user_api_scopes:
+        - iam.current-user:read
       resources:
         - name: lakebase-db
           postgres:
