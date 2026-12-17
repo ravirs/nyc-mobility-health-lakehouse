@@ -63,7 +63,19 @@ First run on Free Edition takes about 10 minutes. Reference numbers from the fir
 This lands TLC data, runs the mobility pipeline, generates synthetic health data from the real travel times, runs the health and exchange pipelines, applies tags and builds the audit views.
 
 ## 6. Connect GitHub Actions
-In the GitHub repo: Settings > Secrets and variables > Actions, add `DATABRICKS_HOST` and `DATABRICKS_TOKEN` (User settings > Developer > Access tokens). CI then validates the bundle on every PR, and `deploy.yml` deploys `dev` on merge. Create a `prod` environment with required reviewers to gate production deploys.
+Deploys run as a service principal (OAuth machine-to-machine), not as a person.
+
+1. **Service principal:** Settings > Identity and access > Service principals > *Add* > new, named `github-deploy`, with admin access. Add it to `health_engineers`, so the ABAC exemption also covers anything it runs.
+2. **Secret:** on the service principal, open **Secrets** > *Generate secret*. Copy it once.
+3. **GitHub:** go to Settings > Secrets and variables > Actions > *New repository secret*, and add three secrets:
+    - `DATABRICKS_HOST`: the workspace URL.
+    - `DATABRICKS_CLIENT_ID`: the service principal's application ID.
+    - `DATABRICKS_CLIENT_SECRET`: the secret from step 2.
+4. **Optional:** under Settings > Environments > `prod`, add yourself as a required reviewer to gate production deploys.
+
+Once set up, CI runs `bundle validate -t prod` on every push and PR, and `deploy.yml` deploys `prod` on every merge to `main` (docs-only changes are skipped). You can run it by hand with **Actions > Deploy > Run workflow**.
+
+Pipelines and jobs keep their existing run-as identity. The service principal only deploys definitions. A further hardening step is to set `run_as` on the prod target to the service principal, which then needs the same data access as the pipelines.
 
 ## Paid trial (Phase 7 only)
 A 14-day trial on AWS, Azure or GCP unlocks the account console, multiple workspaces, workspace-catalog bindings, SCIM, service principals at account level and clean rooms. Start it only when Phases 0–6 are done, so the trial clock is spent on the enterprise features.
