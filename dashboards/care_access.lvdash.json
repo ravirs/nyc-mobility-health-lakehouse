@@ -1,0 +1,478 @@
+{
+  "datasets": [
+    {
+      "name": "kpis",
+      "displayName": "Headline KPIs",
+      "queryLines": [
+        "SELECT\n",
+        "  (SELECT count(DISTINCT pu_location_id) FROM exchange_dev.products.zone_access_metrics) AS zones_covered,\n",
+        "  (SELECT round(avg(minutes_to_nearest_facility), 1) FROM exchange_dev.products.zone_access_metrics) AS avg_minutes_to_care,\n",
+        "  (SELECT sum(rides) FROM exchange_dev.products.nemt_on_time_by_zone) AS nemt_rides_published,\n",
+        "  (SELECT round(sum(on_time_rate * rides) / sum(rides), 3) FROM exchange_dev.products.nemt_on_time_by_zone) AS nemt_on_time_rate\n"
+      ]
+    },
+    {
+      "name": "borough",
+      "displayName": "Access by borough",
+      "queryLines": [
+        "SELECT borough,\n",
+        "  round(avg(minutes_to_nearest_facility), 1) AS avg_minutes,\n",
+        "  round(avg(p90_minutes_to_nearest_facility), 1) AS p90_minutes\n",
+        "FROM exchange_dev.products.zone_access_metrics WHERE borough IS NOT NULL GROUP BY borough\n"
+      ]
+    },
+    {
+      "name": "hourly",
+      "displayName": "Access by hour of day",
+      "queryLines": [
+        "SELECT hour_of_day, borough, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
+        "FROM exchange_dev.products.zone_access_metrics WHERE borough IN ('Bronx','Brooklyn','Manhattan','Queens','Staten Island') GROUP BY ALL\n"
+      ]
+    },
+    {
+      "name": "worst",
+      "displayName": "Hardest-to-reach zones",
+      "queryLines": [
+        "SELECT concat(zone_name, ' (', borough, ')') AS zone, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
+        "FROM exchange_dev.products.zone_access_metrics GROUP BY ALL ORDER BY avg_minutes DESC LIMIT 15\n"
+      ]
+    },
+    {
+      "name": "nemt",
+      "displayName": "NEMT punctuality by month",
+      "queryLines": [
+        "SELECT appointment_month, borough, sum(rides) AS rides,\n",
+        "  round(sum(on_time_rate * rides) / sum(rides), 3) AS on_time_rate,\n",
+        "  round(sum(missed_appointment_rate * rides) / sum(rides), 3) AS missed_appointment_rate\n",
+        "FROM exchange_dev.products.nemt_on_time_by_zone GROUP BY ALL\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# NYC Care Access\n",
+                "How long does it take to reach care from each NYC taxi zone, and do non-emergency medical rides arrive on time? Built only on **exchange** data products (zone-level, k-anonymous, k >= 11). All health data is synthetic."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "k_zones",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "zones_covered",
+                      "expression": "`zones_covered`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "zones_covered",
+                  "displayName": "Taxi zones covered"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Taxi zones covered"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "k_min",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "avg_minutes_to_care",
+                      "expression": "`avg_minutes_to_care`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg_minutes_to_care",
+                  "displayName": "Avg minutes to nearest facility"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Avg minutes to nearest facility"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 1,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "k_rides",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "nemt_rides_published",
+                      "expression": "`nemt_rides_published`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "nemt_rides_published",
+                  "displayName": "NEMT rides (published cells)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "NEMT rides (published cells)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "k_ontime",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "nemt_on_time_rate",
+                      "expression": "`nemt_on_time_rate`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "nemt_on_time_rate",
+                  "displayName": "NEMT on-time rate"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "NEMT on-time rate"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 2,
+            "width": 1,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c_borough",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "borough",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "borough",
+                      "expression": "`borough`"
+                    },
+                    {
+                      "name": "avg(avg_minutes)",
+                      "expression": "AVG(`avg_minutes`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "borough",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "borough"
+                },
+                "y": {
+                  "fieldName": "avg(avg_minutes)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "avg minutes"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Average minutes to nearest facility by borough"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "c_hourly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hourly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "hour_of_day",
+                      "expression": "`hour_of_day`"
+                    },
+                    {
+                      "name": "avg(avg_minutes)",
+                      "expression": "AVG(`avg_minutes`)"
+                    },
+                    {
+                      "name": "borough",
+                      "expression": "`borough`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_of_day",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "hour of day"
+                },
+                "y": {
+                  "fieldName": "avg(avg_minutes)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "avg minutes"
+                },
+                "color": {
+                  "fieldName": "borough",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "borough"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Time to care by hour of day"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "c_worst",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "worst",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "zone",
+                      "expression": "`zone`"
+                    },
+                    {
+                      "name": "avg(avg_minutes)",
+                      "expression": "AVG(`avg_minutes`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "y": {
+                  "fieldName": "zone",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  },
+                  "displayName": "zone"
+                },
+                "x": {
+                  "fieldName": "avg(avg_minutes)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "avg minutes"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "15 hardest-to-reach zones"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "c_nemt",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "nemt",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "appointment_month",
+                      "expression": "`appointment_month`"
+                    },
+                    {
+                      "name": "avg(on_time_rate)",
+                      "expression": "AVG(`on_time_rate`)"
+                    },
+                    {
+                      "name": "borough",
+                      "expression": "`borough`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "appointment_month",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "appointment month"
+                },
+                "y": {
+                  "fieldName": "avg(on_time_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "on time rate"
+                },
+                "color": {
+                  "fieldName": "borough",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "borough"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "NEMT on-time rate by month"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ]
+    }
+  ]
+}
