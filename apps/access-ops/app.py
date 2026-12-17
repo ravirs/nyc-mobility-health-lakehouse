@@ -30,7 +30,7 @@ def user_boroughs(email: str) -> list[str]:
     return [b for b in BOROUGHS if f"care_region_{b.lower().replace(' ', '_')}" in groups]
 
 
-@st.cache_resource
+@st.cache_resource(ttl=2700)  # OAuth tokens live 1 hour; reconnect before expiry
 def connect():
     token = w.config.oauth_token().access_token
     return psycopg.connect(
