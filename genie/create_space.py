@@ -40,8 +40,7 @@ def main() -> None:
         sid = existing[0]["space_id"]
         cli("genie", "update-space", sid, "--json", json.dumps(body))
     else:
-        sid = cli("genie", "create-space", wh, json.dumps(space), "--title", title,
-                  "--json", json.dumps({"description": body["description"]}))["space_id"]
+        sid = cli("genie", "create-space", "--json", json.dumps(body))["space_id"]
     print(f"Genie space {title}: {sid}")
 
 
