@@ -87,3 +87,22 @@ After `git push`, update the Git folder with `databricks repos update <git-folde
 The Web Terminal disconnects after a while; reopen it from the Git folder dialog.
 
 Live objects from the first run: dashboard **NYC Care Access (dev)**, Genie space **NYC Care Access (dev)**, app **access-ops-dev**.
+
+## Promote to prod (same workspace, `*_prod` catalogs)
+ADR-0005: environments are catalog suffixes on one workspace. The first prod rollout is the same two-step bootstrap as dev:
+```bash
+python scripts/run_sql.py -f governance/sql/01_catalogs.sql --env prod   # catalogs must exist before pipelines deploy
+databricks bundle deploy -t prod                                          # files copied to /Workspace/Shared/.bundle/...
+databricks bundle run apply_governance -t prod                            # tags, masks, row filter, grants
+python scripts/run_sql.py -f governance/abac/policies.sql --env prod      # ABAC
+databricks bundle run daily_refresh -t prod                               # ~5 minutes end to end
+```
+First prod run: 9,444,752 trips, 31,737 NEMT rides, 102 published k-anonymous cells, identical to dev.
+The Lakebase app and Genie space stay dev-only (Free Edition allows one Lakebase project); the dashboard is deployed per target (`dataset_catalog: exchange_<env>`).
+
+From then on prod is deployed by CI (`deploy.yml`, manual `workflow_dispatch` with target `prod`, gated by a GitHub `prod` environment) once `DATABRICKS_HOST` and a token are stored as GitHub secrets.
+
+## Rebuild the health domain and retrain
+```bash
+databricks bundle run regenerate_health -t dev   # new synthetic batch, full refresh of health + exchange, retrain model
+```
