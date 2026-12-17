@@ -14,19 +14,17 @@ variables:
     description: Comma-separated TLC months to ingest (yyyy-mm)
     default: "2024-01,2024-02,2024-03"
 
+# The workspace host comes from your CLI profile or the DATABRICKS_HOST env var.
 targets:
   dev:
     mode: development
     default: true
-    workspace:
-      host: ${DATABRICKS_HOST}
     variables:
       env: dev
 
   prod:
     mode: production
     workspace:
-      host: ${DATABRICKS_HOST}
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       env: prod

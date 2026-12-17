@@ -6,7 +6,6 @@ resources:
       schema: bronze
       serverless: true
       channel: CURRENT
-      photon: true
       libraries:
         - glob:
             include: ../src/pipelines/mobility/**
