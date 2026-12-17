@@ -2,6 +2,7 @@
 
     pip install "psycopg[binary]"
     python lakebase/apply_schema.py lakebase/schema.sql
+    python lakebase/apply_schema.py lakebase/grant_app.sql --app-role <client id>
     python lakebase/apply_schema.py -e "SELECT count(*) FROM serving.nemt_rides"
 
 Uses the Databricks CLI (already authenticated in the workspace Web Terminal) for the host,
@@ -28,12 +29,15 @@ def main() -> None:
     ap.add_argument("-e", "--execute")
     ap.add_argument("--endpoint", default=ENDPOINT)
     ap.add_argument("--database", default="databricks_postgres")
+    ap.add_argument("--app-role", help="substituted for ${app_role} in the SQL")
     a = ap.parse_args()
 
     host = cli("postgres", "get-endpoint", a.endpoint)["status"]["hosts"]["host"]
     user = cli("current-user", "me")["userName"]
     token = cli("postgres", "generate-database-credential", a.endpoint)["token"]
     sql = a.execute or open(a.file).read()
+    if a.app_role:
+        sql = sql.replace("${app_role}", a.app_role)
 
     with psycopg.connect(host=host, dbname=a.database, user=user, password=token, sslmode="require", autocommit=True) as conn:
         cur = conn.execute(sql)
