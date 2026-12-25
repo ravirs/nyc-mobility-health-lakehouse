@@ -74,11 +74,16 @@ Live proof: run [`governance/abac/demo.sql`][c-abac-demo] to create a brand-new 
 
 ![Dashboard](assets/demo/dashboard.jpg)
 
-[Open the dashboard][dash]: 173 zones, 11.7 average minutes to care, 6.46K NEMT rides, 72% on time. The Bronx has the longest trips to care.
+[Open the dashboard][dash]: 173 zones, 11.7 average minutes to care, 6.46K NEMT rides, 72% on time. This screenshot predates the [minimum ride count](five-rides.md), which leaves out zones with fewer than 30 taxi trips.
 
 ![Genie](assets/demo/genie.jpg)
 
-[Open Genie][genie] and click a sample question, for example *"Which 10 taxi zones have the longest travel time to the nearest healthcare facility?"* (Bellerose, Queens: 99 minutes). Genie only sees the exchange products and mobility gold, never PHI.
+[Open Genie][genie] and click a sample question, for example *"Which 10 taxi zones have the longest travel time to the nearest healthcare facility?"*
+
+!!! warning "The answer in this screenshot is wrong, and that is the point"
+    Genie puts Bellerose, Queens first at 99 minutes. That number rested on **five taxi rides**. See [the five-ride answer](five-rides.md) for what happened and what changed. The video tour was recorded before the fix.
+
+Genie only sees the exchange products and mobility gold, never PHI.
 
 ### 6. Lakebase and the Access Ops app (1 min)
 

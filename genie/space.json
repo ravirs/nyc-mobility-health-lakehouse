@@ -11,7 +11,7 @@
   "data_sources": {
     "tables": [
       {"identifier": "exchange_${env}.products.zone_access_metrics",
-       "description": ["One row per pickup taxi zone and hour of day: minutes to the nearest healthcare facility by taxi, from 9.4M real NYC TLC trips."]},
+       "description": ["One row per pickup taxi zone and hour of day: median minutes by taxi to the nearest synthetic healthcare facility. observed_trips is the number of trips behind that row and zone_observed_trips the number behind the zone. Zones with fewer than 30 trips are not published."]},
       {"identifier": "exchange_${env}.products.nemt_on_time_by_zone",
        "description": ["Non-emergency medical transport punctuality by pickup zone, borough and month. Synthetic health data; cells with fewer than 11 patients are suppressed."]},
       {"identifier": "mobility_${env}.gold.fct_zone_hourly",
@@ -26,6 +26,8 @@
         "Zone names and boroughs come from mobility gold dim_zone; filter to __END_AT IS NULL. ",
         "Join on location_id = pu_location_id. Exclude boroughs 'Unknown', 'N/A' and 'EWR' unless asked. ",
         "on_time_rate and missed_appointment_rate are fractions; show them as percentages and weight by rides when aggregating. ",
+        "Whenever you report minutes_to_nearest_facility for a zone, also show zone_observed_trips, and say so when it is under 100. ",
+        "These minutes describe where taxis went, not how far a zone is from care, and facility locations are synthetic. ",
         "Never try to identify individual patients: the health data here is aggregated and synthetic."]}
     ],
     "example_question_sqls": [

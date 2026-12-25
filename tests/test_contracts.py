@@ -26,6 +26,18 @@ def test_contract_shape_and_privacy():
             assert "patient_count" in names
 
 
+def test_evidence_floor_matches_pipeline():
+    """The minimum sample promised in a contract is the one the pipeline enforces."""
+    pipelines = yaml.safe_load(open(os.path.join(ROOT, "resources/pipelines.yml")))
+    config = pipelines["resources"]["pipelines"]["exchange_pipeline"]["configuration"]
+    sql = open(os.path.join(ROOT, "src/pipelines/exchange/01_products.sql")).read()
+    c = yaml.safe_load(open(os.path.join(ROOT, "contracts/zone_access_metrics.yml")))
+    evidence = c["evidence"]
+    assert int(config["min_zone_trips"]) == evidence["minimum"]
+    assert evidence["support_column"] in {col["name"] for col in c["columns"]}
+    assert f"EXPECT ({evidence['support_column']} >= ${{min_zone_trips}}) ON VIOLATION FAIL UPDATE" in sql
+
+
 def test_contract_matches_sql():
     sql = open(os.path.join(ROOT, "src/pipelines/exchange/01_products.sql")).read()
     for path in CONTRACTS:

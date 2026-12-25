@@ -39,7 +39,7 @@
 
 | Product | Grain | Contract |
 |---|---|---|
-| `zone_access_metrics` | zone x hour of day | median and p90 travel time from zone to nearest facility, trip volume |
+| `zone_access_metrics` | zone x hour of day | median and p90 travel time from zone to nearest facility, trip volume, **suppressed when a zone has fewer than 30 trips** |
 | `nemt_on_time_by_zone` | zone x month | rides, on-time %, missed appointment %, **suppressed when patient_count < 11** |
 
 ## Star schema (gold)
