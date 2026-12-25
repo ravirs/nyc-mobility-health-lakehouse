@@ -42,5 +42,6 @@ resources:
         mobility_catalog: mobility_${var.env}
         health_catalog: health_${var.env}
         k_threshold: "11"
+        min_zone_trips: "30"
       tags:
         data_domain: exchange

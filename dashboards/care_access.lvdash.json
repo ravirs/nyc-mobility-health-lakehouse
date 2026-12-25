@@ -33,8 +33,8 @@
       "name": "worst",
       "displayName": "Hardest-to-reach zones",
       "queryLines": [
-        "SELECT concat(zone_name, ' (', borough, ')') AS zone, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
-        "FROM products.zone_access_metrics GROUP BY ALL ORDER BY avg_minutes DESC LIMIT 15\n"
+        "SELECT concat(zone_name, ' (', borough, ', ', max(zone_observed_trips), ' trips)') AS zone, round(avg(minutes_to_nearest_facility), 1) AS avg_minutes\n",
+        "FROM products.zone_access_metrics GROUP BY zone_name, borough ORDER BY avg_minutes DESC LIMIT 15\n"
       ]
     },
     {
@@ -60,7 +60,7 @@
             "multilineTextboxSpec": {
               "lines": [
                 "# NYC Care Access\n",
-                "How long does it take to reach care from each NYC taxi zone, and do non-emergency medical rides arrive on time? Built only on **exchange** data products (zone-level, k-anonymous, k >= 11). All health data is synthetic."
+                "How long does it take to reach care from each NYC taxi zone, and do non-emergency medical rides arrive on time? Built only on **exchange** data products (zone-level, k-anonymous, k >= 11). Zones with fewer than 30 taxi trips are left out. All health data, including facility locations, is synthetic."
               ]
             }
           },

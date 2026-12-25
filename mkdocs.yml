@@ -38,6 +38,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Live demo hub: demo.md
+  - The five-ride answer: five-rides.md
   - Design:
       - Architecture: design/architecture.md
       - Governance model: design/governance.md
