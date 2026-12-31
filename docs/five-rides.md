@@ -1,14 +1,15 @@
 # The five-ride answer
 
-Ask Genie *"Which 10 taxi zones have the longest travel time to the nearest healthcare facility?"* and it put Bellerose, Queens first, at 99 minutes. The arithmetic was right. The answer rested on five taxi rides.
+Ask Genie *"Which 10 taxi zones have the longest travel time to the nearest healthcare facility?"* and it put Bellerose, Queens first, at 99 minutes. The median was right. The answer rested on five taxi rides.
 
 ![Genie's ten zones and the number of taxi rides behind each one](assets/demo/five-rides.png)
 
-All five rides left Bellerose between 8 and 9 am and ended in Kips Bay, Manhattan. One recorded zero miles. That looks like rush hour, not a trip to the nearest clinic.
+Bellerose had 337 taxi trips in the three months, after cleaning. The table kept a route only if it ended in a zone with a synthetic clinic and had at least five trips in the same hour of the day. One combination qualified: five taxis that left between 8 and 9 am, on five different dates, for Kips Bay, Manhattan. Their median was 99 minutes, and one recorded zero miles. The records say where those trips ended. They don't say why anyone took them.
 
 ## How it got through
 
 - The travel-time table needed only 5 trips per zone pair and hour. Bellerose had exactly 5.
+- The column is called `minutes_to_nearest_facility`. For Bellerose it measured how long five taxis took to reach Kips Bay.
 - The table description given to Genie said "from 9.4M real NYC TLC trips". That was true of the table, not of that row.
 - The trip count was in the same table (`observed_trips`), but nothing used it.
 
